@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Enemy
+  - Egg
+  - Beetle
+  - Caterpillar
+  - Aphid
+  - Undefined
+  - LL_Larva
+  - Ant
+  - InvaderProjectile
+  - Defender
+  - Invader
+  - Big Defender
+  - Ghost
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Minigame
+  - Water
+  - UI
+  - Larva
+  - Defender
+  - Pellet
+  - Wall
+  - Node
+  - Wasp
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 2208408005
+    locked: 0
+  - name: Midground
+    uniqueID: 220968117
+    locked: 0
+  - name: Foreground
+    uniqueID: 2224000593
+    locked: 0
+  - name: UI
+    uniqueID: 1954109405
+    locked: 0
+  - name: Popups
+    uniqueID: 1314332811
+    locked: 0

@@ -1,0 +1,66 @@
+{
+  "early_game_1": [
+    "Biologists predict major ecological shift as parasitoid wasps are introduced to combat invasive species.",
+    "Early data reports show declining insect populations thanks to the first genetically modified wasp species.",
+    "Farmers plant flowers beside crops to promote parasitic wasps.",
+    "Monoculture farming has increased the severity of pest outbreaks."
+  ],
+  "early_game_2": [
+    "Invasive insect numbers dropping, but experts say the fight is far from over.",
+    "Farmers spot a new aphid pest in soybeans.",
+    "Public response to wasp release mixed. Experts assure the safety of native pollinators.",
+    "Wasps expanding into new park regions. Biologists monitor long-term impact.",
+    "A new species of wasp in Tasmania was named after Daenerys, The Mother of Dragons.",
+    "Wasps successfully targeting invasive hosts—restoration project deemed ‘highly promising.’",
+    "Parasitic wasps reduce insecticide use.",
+    "Research teams investigate issue with long-term survival of lab-raised wasp populations.",
+    "Data shows wasps struggling in certain biomes. Are adjustments needed?"
+  ],
+  "mid_game": {
+	  "general": [
+        "Expert questions restoration project: ‘There are too many insects and not enough time.’",
+        "Wasp-viral symbioses is the basis of a new sci-fi video game.",
+        "Conspiracy theorists don't believe in wasps that don't sting.",
+        "Invasive caterpillars overwhelm containment zones—native plant species at risk.",
+        "Artists make sculptures out of dead beetles.",
+        "Why are there so many species of parasitic wasps?",
+        "Harsh weather slows wasp expansion. Scientists race to ensure continued success."
+	  ],
+	  "good_performance": [
+		"Ecologists confirm native pollinators rebounding—'a sign the ecosystem is healing.'",
+		"Citizen reports confirm fewer defoliated trees in key restoration zones.",
+		"Researchers pleased by progress made by the wasps so far.",
+		"National park officials report resurgence of native plants as invasive insect numbers plummet.",
+		"Forest health index reaches decade-high—biocontrol methods surpass expectations.",
+		"Is it too early to celebrate? Stormveil recovering faster than expected."
+	  ],
+	  "bad_performance": [
+		"Scientists raise concerns: invasive insect populations not falling fast enough despite wasp release.",
+		"Park rangers report worsening defoliation—restoration project facing early setbacks.",
+		"Researchers scramble for solutions as wasp impact lower than predicted.",
+		"Tree mortality rates spike—biocontrol efforts failing to curb insect spread.",
+		"Forest health index plummets—experts warn of likely long-term damage.",
+		"Restoration project in jeopardy: scientists struggle to contain insect outbreak."
+	  ]
+  },
+  "late_game_win": [
+    "Invasive insects on track to be fully eradicated. The wasps prevail.",
+    "Project 'Crawling Dead' declared a success: native biodiversity flourishing once more.",
+    "Final survey confirms ecological balance restored—experts consider future applications of biocontrol."
+  ],
+  "late_game_loss": [
+    "Native species on brink of collapse—scientists fear irreversible damage.",
+    "Stormveil National Park declared ecological disaster zone.",
+    "Failing biocontrol effort sparks debate on human intervention in nature."
+  ],
+  "special_events": {
+    "loss_by_genome_points": [
+      "Wasp populations dwindling—invasive insects outpacing biocontrol efforts.",
+      "Project ‘Crawling Dead’ canceled due to mismanagement.",
+      "Emergency restoration project a failure. Hope is lost for Stormveil National Park."
+    ],
+    "first_wasp_resistant": [
+      "Scientists release first parasitoid wasp generation adapted to local climate conditions."
+    ]
+  }
+}
