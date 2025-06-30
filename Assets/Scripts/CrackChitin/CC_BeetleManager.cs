@@ -27,15 +27,15 @@ public class CC_BeetleManager : MonoBehaviour
         {
             case GameDifficulty.Easy:
                 lingerTime = 9f;
-                targetScale = 18;
+                targetScale = 25;
                 break;
             case GameDifficulty.Normal:
                 lingerTime = 4.5f;
-                targetScale = 12;
+                targetScale = 21;
                 break;
             case GameDifficulty.Hard:
                 lingerTime = 3.5f;
-                targetScale = 8;
+                targetScale = 15;
                 break;
         }
         if (FindObjectOfType<CC_GameManager>().hasOviStrengthTrait == true)
