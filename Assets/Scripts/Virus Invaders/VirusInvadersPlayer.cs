@@ -136,8 +136,8 @@ public class VirusInvadersPlayer : MonoBehaviour
 
         Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
         transform.up = direction;
-        SingleShot(direction);
-        MultiShot(direction);
+        //SingleShot(direction);
+        //MultiShot(direction);
 
         if (ammo < 0)
         {
@@ -169,6 +169,40 @@ public class VirusInvadersPlayer : MonoBehaviour
     private void SingleShot(Vector2 direction)
     {
         if (Input.GetKeyDown(KeyCode.Mouse0) && shootTimer <= 0 && ammo > 0)
+        {
+            SetShootAnim();
+            GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
+            project.GetComponent<Rigidbody2D>().velocity = transform.up * projectileSpeed;
+            shootTimer = shootCoolDown;
+            ammo -= 1;
+            sfx.Play();
+        }
+    }
+
+    public void multiShotButt(Vector2 direction)
+    {
+        if (shootTimer <= 0 && ammo >= 5)
+        {
+            SetShootAnim();
+            float theta = Mathf.Atan2(mousePos.y, mousePos.x);
+            float spreadRadians = Mathf.PI * spread / 180.0f;
+
+            for (int i = 0; i < 5; i++)
+            {
+                float val = Random.Range(theta - spreadRadians, theta + spreadRadians);
+                GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
+                project.GetComponent<Rigidbody2D>().velocity = new Vector2(Mathf.Cos(val) * projectileSpeed, Mathf.Sin(val) * projectileSpeed);
+                shootTimer = shootCoolDown;
+                sfx.Play();
+
+            }
+            ammo -= 5;
+        }
+    }
+
+    public void singleShotButt(Vector2 direction)
+    {
+        if (shootTimer <= 0 && ammo > 0)
         {
             SetShootAnim();
             GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));

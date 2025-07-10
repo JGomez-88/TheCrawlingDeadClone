@@ -4,6 +4,7 @@ using System.Globalization;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class VirusInvadersPlayerGroup : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     public GameObject egg;
 
     public List<VirusInvadersPlayer> invaders;
+
 
     [SerializeField]
     private float timeToSwitchCoolDownDuration;
@@ -105,6 +107,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     {
         timeToSwitchCoolDownTimer -= Time.deltaTime;
 
+
         if (Input.GetKeyDown(KeyCode.Space) && timeToSwitchCoolDownTimer <= 0)
         {
             VirusInvadersPlayer tradeInvader = selectedInvader;
@@ -124,6 +127,58 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
             
         }
     }
+
+    public void idleHandlerButt()
+    {
+        timeToSwitchCoolDownTimer -= Time.deltaTime;
+
+
+        if (state == State.Idle && timeToSwitchCoolDownTimer <= 0)
+        {
+            VirusInvadersPlayer tradeInvader = selectedInvader;
+
+            while (tradeInvader == selectedInvader)
+                tradeInvader = invaders[Random.Range(0, invaders.Count - 1)];
+
+            sfx.Play();
+
+            //Saving positions of encirlced invader to avoid old pos switching
+            selectedInvader.tradePos = tradeInvader.pos;
+            selectedInvader.state = VirusInvadersPlayer.State.MoveToCircleFormation;
+            selectedInvader = tradeInvader;
+            selectedInvader.state = VirusInvadersPlayer.State.MoveToCenter;
+
+            timeToSwitchCoolDownTimer = timeToSwitchCoolDownDuration;
+
+        }
+    }
+
+
+    // accounted for mouse not TOUCH
+    public void singleShootButt()
+    {
+        Vector3 mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
+
+        Vector2 dir = mousePos - this.transform.position;
+        //AimAssistHandler(dir);
+
+        Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
+        selectedInvader.singleShotButt(direction);
+    }
+
+    public void multiShootButt()
+    {
+        Vector3 mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
+
+        Vector2 dir = mousePos - this.transform.position;
+        //AimAssistHandler(dir);
+
+        Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
+        selectedInvader.multiShotButt(direction);
+    }
+
+
+
     private void IntroHandler()
     {
         if (isInIntro)

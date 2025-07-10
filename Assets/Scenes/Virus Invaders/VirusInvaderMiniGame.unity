@@ -130,18 +130,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1032357078735367618, guid: 0317e6e736a819547a16a160131f84ff, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1453167715281426061, guid: 0317e6e736a819547a16a160131f84ff, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1506905632614440423, guid: 0317e6e736a819547a16a160131f84ff, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2755724122097691549, guid: 0317e6e736a819547a16a160131f84ff, type: 3}
       propertyPath: m_Name
       value: Virus Invaders MiniGame
