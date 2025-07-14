@@ -5,6 +5,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Region : MonoBehaviour
@@ -74,8 +75,10 @@ public class Region : MonoBehaviour
     public bool isBeingHighlighted = false;
     public TextMeshProUGUI waspPopulationInRegion;
     private Coroutine outlineCoroutine;
+    private Coroutine tooltipCoroutine;
+    private float tooltipDelay = 0.2f;
 
-    public float transitionDuration = 10f; // Duration for global transition
+    public float transitionDuration = 10f; // Duration for global transitionz
 
     private void Start()
     {
@@ -359,18 +362,21 @@ public class Region : MonoBehaviour
     {
         if (GameManager.instance.isEventTriggered) return;
 
-        // Show the tooltip if we're not choosing wich region to release the variants
         if (!GameManager.instance.needsToReleaseVariant)
         {
-            tooltipBox.SetActive(true);
-            UpdateInsectDisplay();
+            // Start tooltip delay
+            if (tooltipCoroutine == null)
+            {
+                tooltipCoroutine = StartCoroutine(ShowTooltipAfterDelay());
+            }
         }
 
-        regionImage.transform.SetSiblingIndex(regionImage.transform.parent.childCount - 1); // always to the top of the hierarchy
+        regionImage.transform.SetSiblingIndex(regionImage.transform.parent.childCount - 1);
 
         if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
         outlineCoroutine = StartCoroutine(HighlightOutline(true));
     }
+
 
     private IEnumerator HighlightOutline(bool fadeIn)
     {
@@ -406,9 +412,16 @@ public class Region : MonoBehaviour
     {
         tooltipBox.SetActive(false);
 
+        if (tooltipCoroutine != null)
+        {
+            StopCoroutine(tooltipCoroutine);
+            tooltipCoroutine = null;
+        }
+
         if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
         outlineCoroutine = StartCoroutine(HighlightOutline(false));
     }
+
 
     private void OnMouseDown()
     {
@@ -516,22 +529,44 @@ public class Region : MonoBehaviour
         // update the UI display
         UpdateInsectDisplay();
     }
-    
+
     public void HandleTooltip()
     {
         if (!tooltipBox.activeSelf) return;
 
-        Vector3 mousePosition = Input.mousePosition;
+        Vector2 screenPosition;
 
-        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+        {
+            screenPosition = Touchscreen.current.primaryTouch.position.ReadValue();
+        }
+        else if (Mouse.current != null)
+        {
+            screenPosition = Mouse.current.position.ReadValue();
+        }
+        else
+        {
+            return; 
+        }
+
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
             canvas.GetComponent<RectTransform>(),
-            mousePosition,
+            screenPosition,
             canvasCamera,
-            out Vector3 worldPosition
-        );
-
-        // Offset the tooltip slightly from the cursor (might need to change to look cleaner)
-        Vector3 offset = new Vector3(1.5f, -1f, 0f);
-        tooltipRect.position = worldPosition + offset;
+            out Vector3 worldPosition))
+        {
+            Vector3 offset = new Vector3(1.5f, -1f, 0f); 
+            tooltipRect.position = worldPosition + offset;
+        }
     }
+    private IEnumerator ShowTooltipAfterDelay()
+    {
+        yield return new WaitForSeconds(tooltipDelay);
+
+        tooltipBox.SetActive(true);
+        UpdateInsectDisplay();
+        tooltipCoroutine = null;
+    }
+
 }
+

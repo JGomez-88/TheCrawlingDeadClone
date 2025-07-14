@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class LL_OvipositorController : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class LL_OvipositorController : MonoBehaviour
     private bool isLunging = false;
     private Vector3 originalPosition;
     private Quaternion originalRotation;
+    private PlayerControls controls;
+    private bool tapDected = false;
 
     private bool gameStarted = false;
     private Coroutine currentLunge;
@@ -19,11 +22,26 @@ public class LL_OvipositorController : MonoBehaviour
 
     private Animator waspAnimator;
 
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
     void Start()
     {
         originalPosition = transform.position;
         originalRotation = transform.rotation;
         waspAnimator = FindObjectOfType<LL_UIManager>().waspAnimator;
+    }
+    private void OnEnable()
+    {
+        controls.Gameplay.Enable();
+        controls.Gameplay.TapScreen.performed += OnTapScreen;
+    }
+
+    private void OnDisable()
+    {
+        controls.Gameplay.TapScreen.performed -= OnTapScreen;
+        controls.Gameplay.Disable();
     }
 
     void Update()
@@ -33,9 +51,11 @@ public class LL_OvipositorController : MonoBehaviour
         {
             Sway();
         }
+    }
 
-        // Allow input only if the game has started and the ovipositor is not in motion
-        if (Input.GetMouseButtonDown(0) && gameStarted && !isLunging)
+    private void OnTapScreen(InputAction.CallbackContext ctx)
+    {
+        if (gameStarted && !isLunging)
         {
             if (currentLunge != null)
             {
@@ -43,8 +63,7 @@ public class LL_OvipositorController : MonoBehaviour
             }
             currentLunge = StartCoroutine(Lunge());
         }
-    }
-
+    }    
     void Sway()
     {
         swayTimer += Time.deltaTime * swaySpeed;
