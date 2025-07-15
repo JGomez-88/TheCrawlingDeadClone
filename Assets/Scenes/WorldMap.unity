@@ -10600,7 +10600,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000095367, y: 226}
+  m_AnchoredPosition: {x: -0.0000076293945, y: 226}
   m_SizeDelta: {x: 200, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &414626626
@@ -34076,11 +34076,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1694577988}
   m_CullTransparentMesh: 1
---- !u!1 &1705123116 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8974361406611974572, guid: 082a7eb2411b3fa41b5c3c3e683d9dd0, type: 3}
-  m_PrefabInstance: {fileID: 234803297}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1708984801
 GameObject:
   m_ObjectHideFlags: 0
@@ -40954,7 +40949,7 @@ PrefabInstance:
     - target: {fileID: 2622679706065591383, guid: a595f98512a97df4a9b112b37db75ca9, type: 3}
       propertyPath: minigames.Array.data[3]
       value: 
-      objectReference: {fileID: 1705123116}
+      objectReference: {fileID: 99755831}
     - target: {fileID: 2622679706065591383, guid: a595f98512a97df4a9b112b37db75ca9, type: 3}
       propertyPath: minigames.Array.data[4]
       value: 

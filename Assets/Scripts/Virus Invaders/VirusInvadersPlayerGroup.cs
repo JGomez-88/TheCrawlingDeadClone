@@ -5,6 +5,8 @@ using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using control;
 
 public class VirusInvadersPlayerGroup : MonoBehaviour
 {
@@ -15,6 +17,11 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     public GameObject egg;
 
     public List<VirusInvadersPlayer> invaders;
+
+    private PlayerControll playerInput;
+
+    private Vector2 moveDir;
+
 
 
     [SerializeField]
@@ -50,6 +57,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     private State state;
     public void OnEnable()
     {
+        playerInput.Enable();
         state = State.Intro;
         numberOfInvaders = VirusInvadersGameManager.instance.traits["VirusInj"] ? maxInvaders + 5 : maxInvaders;
         isInIntro = true;
@@ -69,14 +77,27 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
 
     }
 
+    private void OnDisable()
+    {
+        playerInput.Disable();
+    }
+
     private void Awake()
     {
+        playerInput = new PlayerControll();
         sfx = GetComponent<AudioSource>();
     }
     private void Update()
     {
+        moveDir = playerInput.Player.Move.ReadValue<Vector2>();
+
+
         if (selectedInvader)
         {
+            if (moveDir.x != 0 && moveDir.y != 0)
+            {
+                selectedInvader.setDir(moveDir);
+            }
             VirusInvadersGameManager.instance.ammoText.text = selectedInvader.ammo.ToString();
             if (selectedInvader.ammo > 0)
             { 
@@ -154,27 +175,19 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     }
 
 
-    // accounted for mouse not TOUCH
+    // Touch Control Shoot Buttons
     public void singleShootButt()
     {
-        Vector3 mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
-
-        Vector2 dir = mousePos - this.transform.position;
+        Vector2 dir = moveDir;
         //AimAssistHandler(dir);
-
-        Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
-        selectedInvader.singleShotButt(direction);
+        selectedInvader.singleShotButt(dir);
     }
 
     public void multiShootButt()
     {
-        Vector3 mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
-
-        Vector2 dir = mousePos - this.transform.position;
+        Vector2 dir = moveDir;
         //AimAssistHandler(dir);
-
-        Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
-        selectedInvader.multiShotButt(direction);
+        selectedInvader.multiShotButt(dir);
     }
 
 
