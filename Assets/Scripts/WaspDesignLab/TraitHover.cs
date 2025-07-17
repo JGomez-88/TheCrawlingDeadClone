@@ -1,8 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
-
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class TraitHover : MonoBehaviour
 {
@@ -13,40 +13,56 @@ public class TraitHover : MonoBehaviour
     private Trait parentTrait;
     public LabEfficiencyBar bars;
 
-    private void Start()
+    private PlayerControls controls;
+    private Coroutine tooltipHoldCoroutine;
+    private bool isTouchHeld = false;
+    private float holdDuration = 0.5f;
+
+    private void Awake()
     {
-        parentTrait = GetComponentInParent<Trait>();
-        tooltipBox.SetActive(false);
+        controls = new PlayerControls();
+
+        // Hook up the input actions
+        controls.UI.TouchPress.performed += _ => StartTouchHold();
+        controls.UI.TouchPress.canceled += _ => CancelTouchHold();
     }
 
+    private void OnEnable()
+    {
+        controls.UI.Enable();
+        tooltipBox.SetActive(false);
+        parentTrait = GetComponentInParent<Trait>();
+    }
+
+    private void OnDisable()
+    {
+        controls.UI.Disable();
+    }
+
+    // Mouse hover
     private void OnMouseEnter()
     {
-        tooltipBox.SetActive(true); // Show the tooltip
-        UpdateTooltip();
-        if(parentTrait.status != TraitStatus.Purchased)
-        {
-            bars.SetFillPreviewValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
-        }
+        ShowTooltip();
     }
 
     private void OnMouseExit()
     {
-        tooltipBox.SetActive(false); // Hide the tooltip
-        bars.SetFillPreviewValues(0f, 0f, 0f);
+        HideTooltip();
     }
 
+    // Mouse click
     private void OnMouseDown()
     {
         int res = parentTrait.purchaseTrait();
-        if(res == 1)// If purchase is successful, add to bars
+        if (res == 1)
         {
             bars.SetFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
         }
-        else if(res == 2)// If trait was refunded, subtract from bars
+        else if (res == 2)
         {
             bars.SubtractFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
         }
-        else if(res == 3)// If trait can't be sold due to subsequent traits being unlocked
+        else if (res == 3)
         {
             foreach (Trait trait in parentTrait.unlocks)
             {
@@ -58,7 +74,24 @@ public class TraitHover : MonoBehaviour
         }
     }
 
-    // Update the tooltip with relevant data
+    // Tooltip logic reused for both mouse and touch
+    private void ShowTooltip()
+    {
+        tooltipBox.SetActive(true);
+        UpdateTooltip();
+
+        if (parentTrait.status != TraitStatus.Purchased)
+        {
+            bars.SetFillPreviewValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
+        }
+    }
+
+    private void HideTooltip()
+    {
+        tooltipBox.SetActive(false);
+        bars.SetFillPreviewValues(0f, 0f, 0f);
+    }
+
     private void UpdateTooltip()
     {
         TextMeshProUGUI[] textFields = tooltipBox.GetComponentsInChildren<TextMeshProUGUI>();
@@ -67,7 +100,7 @@ public class TraitHover : MonoBehaviour
         textFields[2].text = $"{traitDescription}";
     }
 
-    public System.Collections.IEnumerator BlinkRoutine(GameObject obj)
+    public IEnumerator BlinkRoutine(GameObject obj)
     {
         float elapsedTime = 0f;
         float blinkDuration = 0.45f;
@@ -76,11 +109,11 @@ public class TraitHover : MonoBehaviour
         while (elapsedTime < blinkDuration)
         {
             elapsedTime += Time.deltaTime;
-            if(elapsedTime >= 0.25f)
+            if (elapsedTime >= 0.25f)
             {
                 obj.SetActive(true);
             }
-            else if(elapsedTime >= 0.20f)
+            else if (elapsedTime >= 0.20f)
             {
                 obj.SetActive(false);
             }
@@ -88,4 +121,54 @@ public class TraitHover : MonoBehaviour
         }
         obj.SetActive(false);
     }
+
+    // Touch press/hold handlers
+    private void StartTouchHold()
+    {
+        if (tooltipHoldCoroutine != null)
+            StopCoroutine(tooltipHoldCoroutine);
+
+        tooltipHoldCoroutine = StartCoroutine(HoldToShowTooltip());
+    }
+
+    private void CancelTouchHold()
+    {
+        if (tooltipHoldCoroutine != null)
+        {
+            StopCoroutine(tooltipHoldCoroutine);
+            tooltipHoldCoroutine = null;
+        }
+
+        if (isTouchHeld)
+        {
+            HideTooltip();
+            isTouchHeld = false;
+        }
+    }
+
+    private IEnumerator HoldToShowTooltip()
+    {
+        yield return new WaitForSeconds(holdDuration);
+
+        if (!IsTouchOverThisUI()) yield break;
+
+        isTouchHeld = true;
+        ShowTooltip();
+    }
+
+    // Check if the touch is still over this UI element
+    private bool IsTouchOverThisUI()
+    {
+        if (Touchscreen.current == null) return false;
+
+        Vector2 pos = Touchscreen.current.primaryTouch.position.ReadValue();
+
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            GetComponent<RectTransform>(),
+            pos,
+            Camera.main
+        );
+    }
 }
+
+
