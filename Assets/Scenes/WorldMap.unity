@@ -2727,6 +2727,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 688720863178477607, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 701642187540764256, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_TagString
       value: Ghost
@@ -2747,15 +2751,23 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 2653121374970146066, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3827607477500744062, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_Name
       value: InsideOut Minigame
       objectReference: {fileID: 0}
     - target: {fileID: 3827607477500744062, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4289554287771148835, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019642999496802448, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -2829,6 +2841,10 @@ PrefabInstance:
     - target: {fileID: 7069761671595634183, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_fontSizeBase
       value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241997978247616503, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9152578804899107260, guid: 9f7b060b741bf0b4d995dad52c56bc94, type: 3}
       propertyPath: m_IsActive
@@ -17769,7 +17785,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &871588868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49408,7 +49424,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.99999994
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
