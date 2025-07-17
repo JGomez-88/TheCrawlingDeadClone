@@ -10,7 +10,11 @@ public class LoadingScreen : MonoBehaviour
 
     private void Start()
     {
-        image = GetComponent<Image>();
+        image = GameObject.Find("LoadingScreen Background").GetComponent<Image>();
+        
+        if (image == null)
+            return;
+        
         image.sprite = loadingScreens[Random.Range(0, loadingScreens.Count)];
 
         StartCoroutine(DisappearOverTime());
