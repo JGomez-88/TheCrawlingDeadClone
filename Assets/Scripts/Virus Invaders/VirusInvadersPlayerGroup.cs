@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
-using control;
+
 
 public class VirusInvadersPlayerGroup : MonoBehaviour
 {
@@ -18,7 +18,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
 
     public List<VirusInvadersPlayer> invaders;
 
-    private PlayerControll playerInput;
+    private PlayerControls playerInput;
 
     private Vector2 moveDir;
 
@@ -84,12 +84,12 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
 
     private void Awake()
     {
-        playerInput = new PlayerControll();
+        playerInput = new PlayerControls();
         sfx = GetComponent<AudioSource>();
     }
     private void Update()
     {
-        moveDir = playerInput.Player.Move.ReadValue<Vector2>();
+        moveDir = playerInput.Gameplay.Move.ReadValue<Vector2>();
 
 
         if (selectedInvader)
