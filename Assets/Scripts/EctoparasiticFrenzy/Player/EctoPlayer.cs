@@ -39,6 +39,8 @@ public class EctoPlayer : MonoBehaviour
     private PlayerControls controls;
     private Vector2 verticalDrag;
     private Vector2 mousePos;
+    
+
 
     private void Awake()
     {
@@ -120,32 +122,17 @@ public class EctoPlayer : MonoBehaviour
             audioSource.Play();
         }
     }
-
     public void MovementHandler()
     {
         if (EctoGameManager.isPaused) return;
 
-        // Touch input
-        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+        if (verticalDrag != Vector2.zero)
         {
-            float deltaY = verticalDrag.y;
-            MoveOvipositor(deltaY * Time.deltaTime * 5f); // You can tweak sensitivity here
+            Vector2 currentPos = playerOvipositor.position;
+            float deltaY = verticalDrag.y * Time.deltaTime * 3f;  // change movement speed here
+            float newY = Mathf.Clamp(currentPos.y + deltaY, -6f, 3.5f);
+            playerOvipositor.position = new Vector2(currentPos.x, newY);
         }
-        else
-        {
-            // Mouse input
-            Vector2 worldPos = cam.ScreenToWorldPoint(mousePos);
-            Vector2 current = playerOvipositor.position;
-            current.y = Mathf.Clamp(worldPos.y, -6f, 3.5f);
-            playerOvipositor.position = current;
-        }
-    }
-    private void MoveOvipositor(float deltaY)
-    {
-        Vector2 newPos = playerOvipositor.position;
-        newPos.y += deltaY;
-        newPos.y = Mathf.Clamp(newPos.y, -6f, 3.5f);
-        playerOvipositor.position = newPos;
     }
 
     public IEnumerator AttackCoolDown()
@@ -160,7 +147,7 @@ public class EctoPlayer : MonoBehaviour
         anim.SetBool("Attack", false);
         stateMachine.ChangeState(normalState); 
     }
-    // possible function for an attack button for mobile
+    // attack ui button for mobile
     public void OnAttackButtonPressed()
     {
         if (!canInfect) return;

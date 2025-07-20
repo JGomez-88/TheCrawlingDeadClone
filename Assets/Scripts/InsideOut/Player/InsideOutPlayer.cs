@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Movement))]
 public class InsideOutPlayer : MonoBehaviour
@@ -11,32 +12,36 @@ public class InsideOutPlayer : MonoBehaviour
     public Dictionary<string, bool> traits = new Dictionary<string, bool>();
     public bool empowered = false;
 
+    private PlayerControls controls;
+    private Vector2 moveInput;
+
     private void Awake()
     {
-        this.movement = GetComponent<Movement>();
+        movement = GetComponent<Movement>();
+        controls = new PlayerControls();
+    }
+
+    public void OnEnable()
+    {
+        controls.Enable();
+        controls.Gameplay.MoveDirection.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
+        controls.Gameplay.MoveDirection.canceled += ctx => moveInput = Vector2.zero;
+
+    }
+
+    public void OnDisable()
+    {
+        controls.Gameplay.MoveDirection.performed -= ctx => moveInput = ctx.ReadValue<Vector2>();
+        controls.Gameplay.MoveDirection.canceled -= ctx => moveInput = Vector2.zero;
+        controls.Disable();
     }
 
     public void Update()
     {
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        if (moveInput != Vector2.zero)
         {
-            this.movement.SetDirection(Vector2.up);
+            movement.SetDirection(moveInput);
         }
-        else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            this.movement.SetDirection(Vector2.left);
-        }
-        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            this.movement.SetDirection(Vector2.down);
-        }
-        else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            this.movement.SetDirection(Vector2.right);
-        }
-
-        float angle = Mathf.Atan2(this.movement.direction.y, this.movement.direction.x);
-        this.transform.rotation = Quaternion.AngleAxis((angle * Mathf.Rad2Deg) - 90.0f, Vector3.forward);
     }
 
     public void ResetState()
@@ -44,4 +49,10 @@ public class InsideOutPlayer : MonoBehaviour
         this.movement.ResetState();
         this.gameObject.SetActive(true);
     }
+
+    public void MoveUp() => movement.SetDirection(Vector2.up);
+    public void MoveDown() => movement.SetDirection(Vector2.down);
+    public void MoveLeft() => movement.SetDirection(Vector2.left);
+    public void MoveRight() => movement.SetDirection(Vector2.right);
+
 }
