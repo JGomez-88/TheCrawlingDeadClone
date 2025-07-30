@@ -5128,7 +5128,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 4408642704932134599}
-  variantName: 
   variant:
     aphidEff: 0
     caterpillarEff: 0
