@@ -1,14 +1,8 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class CC_Target : MonoBehaviour, IPointerDownHandler
+public class CC_Target : MonoBehaviour
 {
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        OnTargetClicked();
-    }
-
-    private void OnTargetClicked()
+    public void OnTargetClicked()
     {
         CC_GameManager gm = FindObjectOfType<CC_GameManager>();
         if (gm != null)

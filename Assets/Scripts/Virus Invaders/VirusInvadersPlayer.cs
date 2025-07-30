@@ -13,6 +13,10 @@ public class VirusInvadersPlayer : MonoBehaviour
 
     private Vector3 mousePos;
 
+    private Vector2 moveDir;
+
+    private Vector2 mDir;
+
     private AudioSource sfx;
 
     [Header("Projectile Info")]
@@ -61,6 +65,8 @@ public class VirusInvadersPlayer : MonoBehaviour
         Die
     }
     public State state;
+
+
     void OnEnable()
     {
         idle = true;
@@ -103,9 +109,14 @@ public class VirusInvadersPlayer : MonoBehaviour
                 break;
 
         }
-        
 
     }
+
+    public void setDir(Vector2 dir)
+    {
+        moveDir = dir;
+    }
+
     private void MoveToCenterHandler()
     {
         
@@ -130,14 +141,13 @@ public class VirusInvadersPlayer : MonoBehaviour
     private void PlayerControlledHandler()
     {
         mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
+        mDir = moveDir;
+        AimAssistHandler(mDir * 10);
 
-        Vector2 dir = mousePos - this.transform.position;
-        AimAssistHandler(dir);
-
-        Vector2 direction = new Vector2(mousePos.x - transform.position.x, mousePos.y + transform.position.y);
+        Vector2 direction = new Vector2(mDir.x - transform.position.x, mDir.y + transform.position.y);
         transform.up = direction;
-        SingleShot(direction);
-        MultiShot(direction);
+        //SingleShot(direction);
+        //MultiShot(direction);
 
         if (ammo < 0)
         {
@@ -145,6 +155,7 @@ public class VirusInvadersPlayer : MonoBehaviour
         }
     }
 
+    // Old MultiShot
     private void MultiShot(Vector2 direction)
     {
         if (Input.GetKeyDown(KeyCode.Mouse1) && shootTimer <= 0 && ammo >= 5)
@@ -166,9 +177,46 @@ public class VirusInvadersPlayer : MonoBehaviour
         }
     }
 
+    // Old SingleShot
     private void SingleShot(Vector2 direction)
     {
         if (Input.GetKeyDown(KeyCode.Mouse0) && shootTimer <= 0 && ammo > 0)
+        {
+            SetShootAnim();
+            GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
+            project.GetComponent<Rigidbody2D>().velocity = transform.up * projectileSpeed;
+            shootTimer = shootCoolDown;
+            ammo -= 1;
+            sfx.Play();
+        }
+    }
+
+
+    // New touch controls
+    public void multiShotButt(Vector2 direction)
+    {
+        if (shootTimer <= 0 && ammo >= 5)
+        {
+            SetShootAnim();
+            float theta = Mathf.Atan2(mDir.y * 50, mDir.x * 50);
+            float spreadRadians = Mathf.PI * spread / 180.0f;
+
+            for (int i = 0; i < 5; i++)
+            {
+                float val = Random.Range(theta - spreadRadians, theta + spreadRadians);
+                GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
+                project.GetComponent<Rigidbody2D>().velocity = new Vector2(Mathf.Cos(val) * projectileSpeed, Mathf.Sin(val) * projectileSpeed);
+                shootTimer = shootCoolDown;
+                sfx.Play();
+
+            }
+            ammo -= 5;
+        }
+    }
+
+    public void singleShotButt(Vector2 direction)
+    {
+        if (shootTimer <= 0 && ammo > 0)
         {
             SetShootAnim();
             GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));

@@ -4,6 +4,9 @@ using System.Globalization;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+
 
 public class VirusInvadersPlayerGroup : MonoBehaviour
 {
@@ -14,6 +17,12 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     public GameObject egg;
 
     public List<VirusInvadersPlayer> invaders;
+
+    private PlayerControls playerInput;
+
+    private Vector2 moveDir;
+
+
 
     [SerializeField]
     private float timeToSwitchCoolDownDuration;
@@ -48,6 +57,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     private State state;
     public void OnEnable()
     {
+        playerInput.Enable();
         state = State.Intro;
         numberOfInvaders = VirusInvadersGameManager.instance.traits["VirusInj"] ? maxInvaders + 5 : maxInvaders;
         isInIntro = true;
@@ -67,14 +77,27 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
 
     }
 
+    private void OnDisable()
+    {
+        playerInput.Disable();
+    }
+
     private void Awake()
     {
+        playerInput = new PlayerControls();
         sfx = GetComponent<AudioSource>();
     }
     private void Update()
     {
+        moveDir = playerInput.Gameplay.Move.ReadValue<Vector2>();
+
+
         if (selectedInvader)
         {
+            if (moveDir.x != 0 && moveDir.y != 0)
+            {
+                selectedInvader.setDir(moveDir);
+            }
             VirusInvadersGameManager.instance.ammoText.text = selectedInvader.ammo.ToString();
             if (selectedInvader.ammo > 0)
             { 
@@ -105,6 +128,7 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     {
         timeToSwitchCoolDownTimer -= Time.deltaTime;
 
+
         if (Input.GetKeyDown(KeyCode.Space) && timeToSwitchCoolDownTimer <= 0)
         {
             VirusInvadersPlayer tradeInvader = selectedInvader;
@@ -124,6 +148,50 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
             
         }
     }
+
+    public void idleHandlerButt()
+    {
+        timeToSwitchCoolDownTimer -= Time.deltaTime;
+
+
+        if (state == State.Idle && timeToSwitchCoolDownTimer <= 0)
+        {
+            VirusInvadersPlayer tradeInvader = selectedInvader;
+
+            while (tradeInvader == selectedInvader)
+                tradeInvader = invaders[Random.Range(0, invaders.Count - 1)];
+
+            sfx.Play();
+
+            //Saving positions of encirlced invader to avoid old pos switching
+            selectedInvader.tradePos = tradeInvader.pos;
+            selectedInvader.state = VirusInvadersPlayer.State.MoveToCircleFormation;
+            selectedInvader = tradeInvader;
+            selectedInvader.state = VirusInvadersPlayer.State.MoveToCenter;
+
+            timeToSwitchCoolDownTimer = timeToSwitchCoolDownDuration;
+
+        }
+    }
+
+
+    // Touch Control Shoot Buttons
+    public void singleShootButt()
+    {
+        Vector2 dir = moveDir;
+        //AimAssistHandler(dir);
+        selectedInvader.singleShotButt(dir);
+    }
+
+    public void multiShootButt()
+    {
+        Vector2 dir = moveDir;
+        //AimAssistHandler(dir);
+        selectedInvader.multiShotButt(dir);
+    }
+
+
+
     private void IntroHandler()
     {
         if (isInIntro)

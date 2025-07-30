@@ -19,8 +19,27 @@ public class TvController : MonoBehaviour
     }
     private void OnEnable()
     {
+    	FitSprite();
         turnOn = true;
 
+    }
+    
+    private void FitSprite()
+    {
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+
+        float screenHeight = Camera.main.orthographicSize * 2f;
+        float screenWidth = screenHeight * Camera.main.aspect;
+
+        float spriteWidth = sr.sprite.bounds.size.x;
+        float spriteHeight = sr.sprite.bounds.size.y;
+
+        float scaleX = screenWidth / spriteWidth;
+        float scaleY = screenHeight / spriteHeight;
+
+        float uniformScale = Mathf.Min(scaleX, scaleY);
+
+        transform.localScale = new Vector3(uniformScale, uniformScale, 1f);
     }
 
     // Update is called once per frame

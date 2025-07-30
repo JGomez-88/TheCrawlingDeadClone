@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class CC_GameManager : MonoBehaviour
@@ -43,16 +44,27 @@ public class CC_GameManager : MonoBehaviour
     public int fullInfections = 0;
     private float timer;
     private bool isGameRunning = false;
+    private PlayerControls controls;
+    private Camera cam;
 
     public bool IsDevWorking = false; // SET TO FALSE WHEN DONE EDITING!!!!!!!!!!
 
     private void Awake()
     {
         instance = this;
+        cam = Camera.main;
+        controls = new PlayerControls();
     }
 
     private void OnEnable()
     {
+        controls.Gameplay.Enable();
+        controls.Gameplay.TapScreen.performed += ctx =>
+        {
+            Vector2 screenPos = controls.Gameplay.TouchPosition.ReadValue<Vector2>();
+            HandleTap(screenPos);
+        };
+
         if (IsDevWorking == false) {
             variant = MiniGameHandler.instance.variant;
             IntroductionTextHandler();
@@ -62,6 +74,10 @@ public class CC_GameManager : MonoBehaviour
             musicAudioSource.Play();
         }
         
+    }
+    private void OnDisable()
+    {
+        controls.Gameplay.Disable();
     }
 
     void Start()
@@ -219,6 +235,20 @@ public class CC_GameManager : MonoBehaviour
             }
 
             introductionText.text = introduction;
+        }
+    }
+    private void HandleTap(Vector2 screenPos)
+    {
+        Vector3 worldPos = cam.ScreenToWorldPoint(screenPos);
+        RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
+
+        if (hit.collider != null) 
+        {
+            var target = hit.collider.GetComponent<CC_Target>();
+            if (target != null)
+            {
+                target.OnTargetClicked();
+            }
         }
     }
 }
