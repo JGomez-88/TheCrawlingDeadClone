@@ -74,7 +74,7 @@ public class SettingsScript : MonoBehaviour
 
     void Start()
     {
-        PopulateResolutions();
+       // PopulateResolutions();
         LoadSettings();
 
         resetButton.onClick.AddListener(ResetSettings);
@@ -85,6 +85,7 @@ public class SettingsScript : MonoBehaviour
             PlayerPrefs.SetFloat("Volume", volumeSlider.value);
             PlayerPrefs.Save();
         });
+        /*
         resolutionDropdown.onValueChanged.AddListener(delegate
         {
             SetGameResolution();
@@ -97,6 +98,8 @@ public class SettingsScript : MonoBehaviour
             PlayerPrefs.SetInt("Fullscreen", fullscreenToggle.isOn ? 1 : 0);
             PlayerPrefs.Save();
         });
+        */
+
         pauseWhenWDLIsOpen.onValueChanged.AddListener(delegate
         {
             PlayerPrefs.SetInt("PauseWhenWDLIsOpen", pauseWhenWDLIsOpen.isOn ? 1 : 0);
@@ -104,6 +107,7 @@ public class SettingsScript : MonoBehaviour
         });
 
         // Keybinds
+        /*
         keybind1Button.onClick.AddListener(() => StartKeyBinding(keybind1, key =>
         {
             boundKey1 = key;
@@ -140,9 +144,9 @@ public class SettingsScript : MonoBehaviour
             PlayerPrefs.SetInt("Keybind6", (int)key);
             PlayerPrefs.Save();
         }));
-
+        */
         SetGameVolume();
-        SetGameResolution();
+        //SetGameResolution();
     }
 
     void Update()
@@ -176,10 +180,11 @@ public class SettingsScript : MonoBehaviour
     public void ResetSettings()
     {
         volumeSlider.value = 0.75f;
-        resolutionDropdown.value = initialResolutionIndex;
-        fullscreenToggle.isOn = true;
+        //resolutionDropdown.value = initialResolutionIndex;
+        //fullscreenToggle.isOn = true;
         pauseWhenWDLIsOpen.isOn = true;
 
+        /*
         boundKey1 = KeyCode.Space;
         boundKey2 = KeyCode.Tab;
         boundKey3 = KeyCode.Escape;
@@ -193,16 +198,19 @@ public class SettingsScript : MonoBehaviour
         keybind4.text = GetDisplayName(boundKey4);
         keybind5.text = GetDisplayName(boundKey5);
         keybind6.text = GetDisplayName(boundKey6);
+        */
 
         SetGameVolume();
-        SetGameResolution();
+        //SetGameResolution();
         
+        /*
         PlayerPrefs.SetInt("Keybind1", (int)boundKey1);
         PlayerPrefs.SetInt("Keybind2", (int)boundKey2);
         PlayerPrefs.SetInt("Keybind3", (int)boundKey3);
         PlayerPrefs.SetInt("Keybind4", (int)boundKey4);
         PlayerPrefs.SetInt("Keybind5", (int)boundKey5);
         PlayerPrefs.SetInt("Keybind6", (int)boundKey6);
+        */
         PlayerPrefs.SetInt("PauseWhileWDLIsOpen", pauseWhenWDLIsOpen.isOn ? 1 : 0);
         PlayerPrefs.Save();
     }
@@ -210,10 +218,11 @@ public class SettingsScript : MonoBehaviour
     private void LoadSettings()
     {
         volumeSlider.value = PlayerPrefs.GetFloat("Volume", 0.75f);
-        resolutionDropdown.value = PlayerPrefs.HasKey("Resolution") ? PlayerPrefs.GetInt("Resolution") : initialResolutionIndex;
-        fullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
+        //resolutionDropdown.value = PlayerPrefs.HasKey("Resolution") ? PlayerPrefs.GetInt("Resolution") : initialResolutionIndex;
+        //fullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
         pauseWhenWDLIsOpen.isOn = PlayerPrefs.GetInt("PauseWhileWDLIsOpen", 1) == 1;
 
+        /*
         boundKey1 = (KeyCode)PlayerPrefs.GetInt("Keybind1", (int)KeyCode.Space);
         boundKey2 = (KeyCode)PlayerPrefs.GetInt("Keybind2", (int)KeyCode.Tab);
         boundKey3 = (KeyCode)PlayerPrefs.GetInt("Keybind3", (int)KeyCode.Escape);
@@ -227,6 +236,7 @@ public class SettingsScript : MonoBehaviour
         keybind4.text = GetDisplayName(boundKey4);
         keybind5.text = GetDisplayName(boundKey5);
         keybind6.text = GetDisplayName(boundKey6);
+        */
     }
 
     private void SetGameVolume()

@@ -18,7 +18,7 @@ public class SettingsPopup : MonoBehaviour
 
     void Start()
     {
-        LoadKeybind();
+        //LoadKeybind();
     }
 
     private void Update()
