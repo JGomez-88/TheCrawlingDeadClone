@@ -11,6 +11,8 @@ using UnityEngine.Video;
 
 public class EventsManager : MonoBehaviour
 {
+    public static EventsManager instance;
+
     // variables
     [Header("Parameters")]
     public float eventCooldown = 300f;
@@ -47,6 +49,7 @@ public class EventsManager : MonoBehaviour
 
     [SerializeField] private float nextEventTime;
     private List<GameEvent> events = new List<GameEvent>(); // the event list
+    private GameEvent currEvent;
 
     [SerializeField] private float lastEventTriggerTime = 0f;
 
@@ -65,6 +68,7 @@ public class EventsManager : MonoBehaviour
         // start out with no current event
         eventImage.sprite = null;
         eventImage.enabled = false;
+        instance = this;
 
         variantManager = GameObject.Find("VariantManager").GetComponent<VariantManager>();
         nextEventTime = eventCooldown;
@@ -519,6 +523,36 @@ public class EventsManager : MonoBehaviour
             // Ensure floodingSeverity returns to 0
             GameManager.instance.floodingSeverity = 0f;
         }
+    }
+
+    public void endEvent()
+    {
+        if (GameManager.instance.currentEvent != null)
+        {
+            // Stop event effect
+            GameManager.instance.currentEvent.EndEvent?.Invoke();
+
+            // Reset current event
+            GameManager.instance.currentEvent = null;
+
+            // Ensure floodingSeverity returns to 0
+            GameManager.instance.floodingSeverity = 0f;
+        }
+
+        // Reset events
+
+        events.Clear();
+
+        // Restart Events system
+
+        InitializeEvents();
+        // start out with no current event
+        eventImage.sprite = null;
+        eventImage.enabled = false;
+
+        variantManager = GameObject.Find("VariantManager").GetComponent<VariantManager>();
+        nextEventTime = eventCooldown;
+
     }
 
     // looks at all events and their weights and picks one based off of the combined weights

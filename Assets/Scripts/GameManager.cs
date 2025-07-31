@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     public int beetleCount = 0;
     public int caterCount = 0;
     public int maxHostCount = 550000;
-    public int currentHostCount;
+    public int currentHostCount = 550000;
 
     public float floodingSeverity = 0f;
 
@@ -46,10 +46,15 @@ public class GameManager : MonoBehaviour
     public bool noVariantsLeft = false;
     public int popupGPAward = 500;
 
+    [SerializeField]
+    private RegionInfoBox regions;
+
     private void Awake()
     {
         instance = this;
         enableWDLKeyToggle = false;
+
+        SaveData.current = SaveData.curr;
         
         // Difficulty settings adjustments
         if (GlobalSettings.difficulty == GameDifficulty.Easy)
@@ -95,5 +100,105 @@ public class GameManager : MonoBehaviour
     public void DisableTimerInteractables()
     {
         hudInteractable.interactable = false;
+    }
+
+
+    public void OnSave()
+    {
+
+        for (int i = 0; i < 7; i++)
+        {
+            regions.regions[i].SaveWaspCounts();
+            regions.regions[i].SaveHostCounts();
+        }
+
+        for (int i = 0; i < VariantManager.instance.variants.Count; i++)
+        {
+            SaveData.current.prof.wasps[i].pop[0] = VariantManager.instance.variants[i].population;
+        }
+        // Serialize new Data
+        SerializationManager.Save("cSave", SaveData.current);
+    }
+
+    public void OnLoad()
+    {
+        SaveData.current = (SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save");
+
+
+
+        // Unload old wasps and region data
+        VariantManager.instance.UnloadVariant();
+
+        for (int i = 0; i < 7; i++)
+        {
+            regions.regions[i].DestroyParticle();
+            regions.regions[i].UnloadWaspCounts();
+        }
+
+        VariantManager.instance.RemoveVariantFromScrollView();
+
+        // Turn off Events
+
+        EventsManager.instance.endEvent();
+
+        // load wasp data
+
+        int len = SaveData.current.prof.wasps.Count;
+        wasp temp = new wasp();
+        for (int i = 0; i < len; i++)
+        {
+            if (SaveData.current.prof.wasps[i].name.Length != 0)
+            {
+                Debug.Log(SaveData.current.prof.wasps[i].name);
+            }
+            // "create loaded wasps" with current wasp
+            temp = SaveData.current.prof.wasps[i];
+            VariantManager.instance.LoadVariant(temp, regions.regions);
+            VariantManager.instance.AddVariantToScrollView();
+
+            for (int j = 0; j < 7; j++)
+            {
+                //Debug.Log(temp.location[j]);
+                if (temp.location[j] > 0)
+                {
+                    regions.LoadVariant(i, j, regions.regions[j]);
+                }
+                
+            }
+        }
+
+        // load region data
+
+        for (int i = 0; i < 7; i++)
+        {
+            regions.regions[i].LoadHostCounts();
+        }
+
+        // load game manager data
+
+        genomePoints =  SaveData.current.prof.currPoints;
+        genomePointsMult = SaveData.current.prof.multi;
+
+        aphidCount = SaveData.current.prof.aphidCount;
+        beetleCount = SaveData.current.prof.beetleCount;
+        caterCount = SaveData.current.prof.caterCount;
+        maxHostCount = SaveData.current.prof.maxHostCount;
+        currentHostCount = SaveData.current.prof.currentHostCount;
+
+        currentTemp = SaveData.current.prof.currTemp;
+        maxTemp = SaveData.current.prof.maxTemp;
+
+        floodingSeverity = SaveData.current.prof.floodingSeverity;
+
+        enableWDLKeyToggle = SaveData.current.prof.enableWDLKeyToggle;
+        tutorialModeOn = SaveData.current.prof.tutorialModeOn;
+        needsToReleaseVariant = SaveData.current.prof.needsToReleaseVariant;
+        isStatsDashboardOpen = SaveData.current.prof.isStatsDashboardOpen;
+
+        currentDay = SaveData.current.prof.currDay;
+        currentMonth = SaveData.current.prof.currMonth;
+
+        noVariantsLeft = SaveData.current.prof.noVariantsLeft;
+        popupGPAward = SaveData.current.prof.popupGPAward;
     }
 }

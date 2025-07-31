@@ -7,6 +7,8 @@ using Random = UnityEngine.Random;
 
 public class VariantManager : MonoBehaviour
 {
+    public static VariantManager instance;
+
     public List<Trait> allTraits;
     public List<Variant> variants = new List<Variant>(); // Stores all created variants
     public int variantID = 0;
@@ -14,7 +16,11 @@ public class VariantManager : MonoBehaviour
     private string[] defaultTitles = {"Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf",
     "Hotel", "India", "Juliette", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa",
     "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whisky", "X-ray", "Yankee", "Zulu"};
-    
+
+    private void Awake()
+    {
+        instance = this;
+    }
     void Start()
     {
         inputHandler.SetPlaceholderText("Species " + defaultTitles[variantID % 26]);
@@ -24,12 +30,31 @@ public class VariantManager : MonoBehaviour
     {
         Dictionary<string, bool> currentTraits = new Dictionary<string, bool>();
 
+        wasp tempWasp;
+        tempWasp.location = new int[7];
+
+        for (int i = 0; i < 7; i++)
+        {
+            tempWasp.location[i] = 0;
+        }
+
+        tempWasp.abilities = new bool[33];
+        int num = 0;
+
+        tempWasp.a = a;
+        tempWasp.b = b;
+        tempWasp.c = c;
+        tempWasp.pop = new int[1];
+        tempWasp.pop[0] = 1000;
+
         int traitCount = 0;
         // Iterates through each trait and records its purchased status
         foreach (Trait trait in allTraits)
         {
             bool isPurchased = (trait.status == TraitStatus.Purchased);
             currentTraits[trait.name] = isPurchased;
+            tempWasp.abilities[num] = isPurchased;
+            num++;
             if (isPurchased == true)
                 traitCount++;
         }
@@ -53,7 +78,9 @@ public class VariantManager : MonoBehaviour
         {
             title = "Species " + defaultTitles[variantID % 26];
         }
-        
+        // Set wasp savedata name
+        tempWasp.name = title;
+
         // Create a new variant with the current traits and add it to the list
         Variant newVariant = new Variant(currentTraits, a, c, b, variantID, title);
         variantID++;
@@ -100,12 +127,109 @@ public class VariantManager : MonoBehaviour
             }
         }
 
+
+        // Save Data set
+        SaveData.current.prof.wasps.Add(tempWasp);
+
         // Debug.Log("Compatible Minigames: ");
         // foreach (var m in newVariant.compatibleMiniGames)
         // {
         //     Debug.Log(m.name);
         // }
     }
+
+    public void UnloadVariant()
+    {
+        variantID = 0;
+        variants.Clear();
+    }
+
+    public void LoadVariant(wasp t, List<Region> regions)
+    {
+        Dictionary<string, bool> currentTraits = new Dictionary<string, bool>();
+
+        int num = 0;
+        int traitCount = 0;
+        // Iterates through each trait and records its purchased status
+        foreach (Trait trait in allTraits)
+        {
+            currentTraits[trait.name] = t.abilities[num];
+            if (t.abilities[num] == true)
+                traitCount++;
+            num++;
+        }
+
+        // Get variant name
+        string title = t.name;
+
+ 
+        // Create a new variant with the current traits and add it to the list
+        Variant newVariant = new Variant(currentTraits, t.a, t.c, t.b, variantID, title);
+
+        // Adds Variant numbers
+        for (int i = 0; i < 7; i++)
+        {
+            if (t.location[i] > 0)
+            {
+                newVariant.currentOccupiedRegion.Add(regions[i]);
+                regions[i].regionVariantCounts[variantID] = t.location[i];
+            }
+        }
+        newVariant.population = t.pop[0];
+
+        variantID++;
+        inputHandler.savedText = ""; //Resets previous name
+        inputHandler.inputField.text = ""; // This clears the visible text
+        inputHandler.SetPlaceholderText(title); // Queues next default name
+
+        variants.Add(newVariant);
+
+        Debug.Log($"Variant created with eff ratings of: {t.a}, {t.c}, {t.b}. Named: {title}");
+
+
+        //Adding compatabile minigames to created variant
+        foreach (var minigames in MiniGameHandler.instance.minigames)
+        {
+            //first check is for Ectoparastic Frenzy
+            //Add your check for traits compataible with minigame and add it to the campatible minigames list
+            if (newVariant.traits["Ecto"] && minigames.name == "Ectoparastic Minigame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+            if (newVariant.traits["One Egg"] && minigames.name == "LarvaeLunge Minigame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+            if (newVariant.traits["Many Eggs"] && minigames.name == "CrackChitin Minigame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+            if (newVariant.traits["Endo"] && minigames.name == "InsideOut Minigame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+            if (newVariant.traits["Idio"] && minigames.name == "PestControl Minigame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+            if (newVariant.traits["Koino"] && newVariant.traits["Endo"] && minigames.name == "Virus Invaders MiniGame")
+            {
+                newVariant.compatibleMiniGames.Add(minigames);
+            }
+        }
+
+
+        // Save Data set
+       // SaveData.current.prof.wasps.Add(tempWasp);
+    }
+
+
+    public void RemoveVariantFromScrollView()
+    {
+        ScrollViewAdjuster adjuster = GameObject.Find("Scroll View").GetComponent<ScrollViewAdjuster>();
+        adjuster.RemoveItems();
+    }
+
 
     public void AddVariantToScrollView()
     {

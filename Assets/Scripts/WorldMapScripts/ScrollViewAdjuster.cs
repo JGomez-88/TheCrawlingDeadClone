@@ -61,4 +61,13 @@ public class ScrollViewAdjuster : MonoBehaviour
         // add to the total instance variants list in the scroll view
         instanceList.Add(objInstance);
     }
+
+    public void RemoveItems() 
+    {
+        for (int i = 0; i < instanceList.Count; i++) 
+        {
+            Destroy(instanceList[i].gameObject);
+        }
+        instanceList.Clear();
+    }
 }
