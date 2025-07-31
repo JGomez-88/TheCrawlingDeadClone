@@ -9,6 +9,8 @@ public class TvController : MonoBehaviour
     private Animator anim;
 
     public static TvController instance;
+    
+    public static RectTransform screen;
     public bool turnOn;
 
     public AudioSource worldMapTheme;
@@ -20,6 +22,7 @@ public class TvController : MonoBehaviour
     private void OnEnable()
     {
     	FitSprite();
+        
         turnOn = true;
 
     }
