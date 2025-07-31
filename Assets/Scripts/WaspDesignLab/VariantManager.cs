@@ -94,7 +94,7 @@ public class VariantManager : MonoBehaviour
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
-            if (newVariant.traits["Koino"] && newVariant.traits["Endo"] && minigames.name == "Virus Invaders MiniGame")
+            if (newVariant.traits["Koino"] && minigames.name == "Virus Invaders MiniGame")
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
