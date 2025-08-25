@@ -10128,6 +10128,7 @@ MonoBehaviour:
   noVariantsLeft: 0
   popupGPAward: 500
   load: 0
+  doAutoSave: 1
   regions: {fileID: 116077326}
 --- !u!4 &405618859
 Transform:

@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
     public int popupGPAward = 500;
 
     public bool load = false;
+    public bool doAutoSave = false;
     [SerializeField]
     private RegionInfoBox regions;
 
@@ -69,6 +70,11 @@ public class GameManager : MonoBehaviour
         else // Normal difficulty
         {
             genomePointsMult = 0.35f;
+        }
+
+        if (doAutoSave == true)
+        {
+            startAutoSave();
         }
     }
     
@@ -105,7 +111,32 @@ public class GameManager : MonoBehaviour
 
     IEnumerator autosave()
     {
-        yield return null;
+        Debug.Log("START AUTO");
+        int i = 0;
+        while (true)
+        {
+            yield return new WaitForSeconds(1f);
+
+            if (i % 60 == 0)
+            {
+                Debug.Log((i / 60) + " minutes");
+            }
+
+            i++;
+
+            if (i >= 300 )
+            {
+                OnSave();
+                Debug.Log("Saving now");
+                i = 0;
+            }
+        }
+        
+    }
+
+    public void startAutoSave()
+    {
+        StartCoroutine(autosave());
     }
 
     public void OnSave()
