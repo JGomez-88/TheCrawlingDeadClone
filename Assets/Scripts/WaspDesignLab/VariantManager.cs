@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,8 +12,10 @@ public class VariantManager : MonoBehaviour
 
     public List<Trait> allTraits;
     public List<Variant> variants = new List<Variant>(); // Stores all created variants
+
     public int variantID = 0;
     [SerializeField] InputHandler inputHandler;
+    public CreateVariantButton cvb;
     private string[] defaultTitles = {"Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf",
     "Hotel", "India", "Juliette", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa",
     "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whisky", "X-ray", "Yankee", "Zulu"};
@@ -155,7 +158,12 @@ public class VariantManager : MonoBehaviour
         {
             currentTraits[trait.name] = t.abilities[num];
             if (t.abilities[num] == true)
+            {
+                // sets as 
+                trait.status = TraitStatus.Purchased;
+                trait.updateSprite();
                 traitCount++;
+            }
             num++;
         }
 
@@ -269,5 +277,40 @@ public class VariantManager : MonoBehaviour
 
     private bool HasEfficiency(Variant currentVariant) => currentVariant.aphidEff > 0 || currentVariant.beetleEff > 0 || currentVariant.caterpillarEff > 0;
 
+    public void SetTraits(Variant t)
+    {
+        int i = 0;
+        foreach (Trait trait in allTraits)
+        {
+            // sets as purchased for old wasps
+            if (t.traits[trait.name] == true)
+            {
+                trait.status = TraitStatus.Purchased;
+                trait.updateSprite();
+                trait.LoadTrait();
+                i++;
+                Debug.Log(trait.name);
+            }
+        }
+        
+        Debug.Log(i + "traits Logged");
+    }
 
+    public void resetTraits()
+    {
+        // Resets tech tree before closing
+        foreach (Trait trait in allTraits)
+        {
+            if (trait.coreTrait)
+            {
+                trait.status = TraitStatus.Available;
+            }
+            else
+            {
+                trait.status = TraitStatus.Locked;
+            }
+            trait.updateSprite(); // Ensures the sprite updates to reflect the new status
+        }
+        cvb.waspCosm();
+    }
 }

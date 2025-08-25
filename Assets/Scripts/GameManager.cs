@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
     public bool noVariantsLeft = false;
     public int popupGPAward = 500;
 
+    public bool load = false;
     [SerializeField]
     private RegionInfoBox regions;
 
@@ -102,6 +103,10 @@ public class GameManager : MonoBehaviour
         hudInteractable.interactable = false;
     }
 
+    IEnumerator autosave()
+    {
+        yield return null;
+    }
 
     public void OnSave()
     {
@@ -124,7 +129,7 @@ public class GameManager : MonoBehaviour
     {
         SaveData.current = (SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save");
 
-
+        load = true;
 
         // Unload old wasps and region data
         VariantManager.instance.UnloadVariant();
@@ -151,7 +156,7 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log(SaveData.current.prof.wasps[i].name);
             }
-            // "create loaded wasps" with current wasp
+            // "create loaded wasps" with current wasp and do image data
             temp = SaveData.current.prof.wasps[i];
             VariantManager.instance.LoadVariant(temp, regions.regions);
             VariantManager.instance.AddVariantToScrollView();
@@ -200,5 +205,7 @@ public class GameManager : MonoBehaviour
 
         noVariantsLeft = SaveData.current.prof.noVariantsLeft;
         popupGPAward = SaveData.current.prof.popupGPAward;
+
+        load = false;
     }
 }
