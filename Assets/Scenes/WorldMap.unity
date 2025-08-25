@@ -8204,6 +8204,9 @@ MonoBehaviour:
   maxTemp: 95
   noVariantsLeft: 0
   popupGPAward: 500
+  load: 0
+  doAutoSave: 1
+  regions: {fileID: 0}
 --- !u!4 &405618859
 Transform:
   m_ObjectHideFlags: 0
@@ -13647,6 +13650,7 @@ MonoBehaviour:
   variants: []
   variantID: 0
   inputHandler: {fileID: 1269624675}
+  cvb: {fileID: 0}
 --- !u!4 &803442427
 Transform:
   m_ObjectHideFlags: 0
@@ -40076,6 +40080,7 @@ MonoBehaviour:
   instanceList: []
   variantManager: {fileID: 0}
   waspCam: {fileID: 1912923653}
+  Traitweb: {fileID: 837274746}
 --- !u!61 &4111749142572536669
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -42116,8 +42121,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5198564754241287798}
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
-  m_Value: 1
-  m_Size: 0.99999994
+  m_Value: 0
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

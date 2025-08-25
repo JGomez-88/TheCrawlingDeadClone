@@ -111,7 +111,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator autosave()
     {
-        Debug.Log("START AUTO");
+        Debug.Log("START AUTO - SAVE");
         int i = 0;
         while (true)
         {
