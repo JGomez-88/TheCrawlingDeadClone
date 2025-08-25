@@ -84,7 +84,7 @@ public class CreateVariantButton : MonoBehaviour
     // Release click, functional changes
     private void OnMouseUp()
     {
-        if(status == ButtonStatus.Pressed)
+        if (status == ButtonStatus.Pressed)
         {
             // Creates variant and freezes game
             if (variantManager != null)
@@ -132,6 +132,15 @@ public class CreateVariantButton : MonoBehaviour
             // Finally closes tech tree
             lab.CloseWaspDesignLab();
         }
+    }
+    
+    public void waspCosm()
+    {
+        updateSprite();
+        bars.ResetFillValues();
+        // Resets wasp cosmetics
+        waspCosmetics.setBaseCosmetics(true);
+        waspCosmetics.setNonBaseCosmetics(false);
     }
 
     private void CoreTraitWarning()

@@ -206,6 +206,7 @@ public class Region : MonoBehaviour
         psInstance.Add(newParticle.GetComponent<ParticleSystem>());
 
         // Set particle colors and properties
+        Debug.Log(variantManager.variants.Count - 1);
         var main = psInstance[variantManager.variants.Count - 1].main;
         main.startColor = particleColor;
         main.startLifetime = 5f;
@@ -222,6 +223,24 @@ public class Region : MonoBehaviour
 
         // Start the particle system
         psInstance[variantManager.variants.Count - 1].Play();
+    }
+
+
+    public void DestroyParticle()
+    {
+        int cnt  = psInstance.Count;
+        for (int i = 0; i < cnt; i++)
+        {
+            Destroy(psInstance[i].gameObject);
+        }
+
+        psInstance.Clear();
+        RemoveVariants();
+    }
+
+    public void RemoveVariants()
+    {
+        variantsInRegion.Clear();
     }
 
     // function decreases hosts based on the amount of variants and their current efficiency ratings against each host
@@ -335,6 +354,8 @@ public class Region : MonoBehaviour
                         variant.currentOccupiedRegion.Remove(this);
                     }
                     // Debug.Log($"popChange: {variantPopChange}");
+
+                    //Debug.Log(regionVariantCounts[i]);
                 }
             }
 
@@ -345,6 +366,49 @@ public class Region : MonoBehaviour
             lastDeclineTime = elapsedTime;
         }
     }
+
+
+
+    // Save Wasp Data change region
+    public void SaveWaspCounts()
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            if (regionVariantCounts[i] > 0 && i < SaveData.current.prof.wasps.Count)
+            {
+                Debug.Log(i);
+                SaveData.current.prof.wasps[i].location[regionId - 1] = regionVariantCounts[i];
+            }
+        }
+    }
+
+
+    public void UnloadWaspCounts()
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            regionVariantCounts[i] = 0;
+        }
+    }
+
+    // Save Host count data in region
+    public void SaveHostCounts()
+    {
+        SaveData.current.prof.region[regionId - 1].aphidCount = aphids;
+        SaveData.current.prof.region[regionId - 1].beetleCount = beetles;
+        SaveData.current.prof.region[regionId - 1].caterCount = caterpillars;
+    }
+
+    // Load in save data host counts
+    public void LoadHostCounts()
+    {
+        aphids = SaveData.current.prof.region[regionId - 1].aphidCount;
+        beetles = SaveData.current.prof.region[regionId - 1].beetleCount;
+        caterpillars = SaveData.current.prof.region[regionId - 1].caterCount;
+    }
+
+
+
     // Helper function that removes wasted decimal places for lower populations of wasps
     private float handleNumbersLessThanOne(float num)
     {
