@@ -14,7 +14,8 @@
     "Wasps successfully targeting invasive hosts—restoration project deemed ‘highly promising.’",
     "Parasitic wasps reduce insecticide use.",
     "Research teams investigate issue with long-term survival of lab-raised wasp populations.",
-    "Data shows wasps struggling in certain biomes. Are adjustments needed?"
+    "Data shows wasps struggling in certain biomes. Are adjustments needed?",
+    "Study shows people who like insects are 84% happier."
   ],
   "mid_game": {
 	  "general": [
@@ -23,8 +24,11 @@
         "Conspiracy theorists don't believe in wasps that don't sting.",
         "Invasive caterpillars overwhelm containment zones—native plant species at risk.",
         "Artists make sculptures out of dead beetles.",
+        "The movie \"Alien\" was based on a parasitoid wasp.",
         "Why are there so many species of parasitic wasps?",
-        "Harsh weather slows wasp expansion. Scientists race to ensure continued success."
+        "Harsh weather slows wasp expansion. Scientists race to ensure continued success.",
+        "Parasitic wasps are deemed cooler than parasitoid fungi by biased scientist.",
+        "Don't get into a toxic relationship with pesticides."
 	  ],
 	  "good_performance": [
 		"Ecologists confirm native pollinators rebounding—'a sign the ecosystem is healing.'",
@@ -36,7 +40,7 @@
 	  ],
 	  "bad_performance": [
 		"Scientists raise concerns: invasive insect populations not falling fast enough despite wasp release.",
-		"Park rangers report worsening defoliation—restoration project facing early setbacks.",
+		"Park rangers report worsening defoliation—restoration project facing setbacks.",
 		"Researchers scramble for solutions as wasp impact lower than predicted.",
 		"Tree mortality rates spike—biocontrol efforts failing to curb insect spread.",
 		"Forest health index plummets—experts warn of likely long-term damage.",
@@ -52,15 +56,5 @@
     "Native species on brink of collapse—scientists fear irreversible damage.",
     "Stormveil National Park declared ecological disaster zone.",
     "Failing biocontrol effort sparks debate on human intervention in nature."
-  ],
-  "special_events": {
-    "loss_by_genome_points": [
-      "Wasp populations dwindling—invasive insects outpacing biocontrol efforts.",
-      "Project ‘Crawling Dead’ canceled due to mismanagement.",
-      "Emergency restoration project a failure. Hope is lost for Stormveil National Park."
-    ],
-    "first_wasp_resistant": [
-      "Scientists release first parasitoid wasp generation adapted to local climate conditions."
-    ]
-  }
+  ]
 }

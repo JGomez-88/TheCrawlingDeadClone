@@ -22,13 +22,13 @@ public class NewsTicker : MonoBehaviour
         public Dictionary<string, List<string>> mid_game;
         public List<string> late_game_win;
         public List<string> late_game_loss;
-        public Dictionary<string, List<string>> special_events;
     }
 
     private Dictionary<string, List<string>> newsData;
 
     private NewsContainer newsContainer;
     private string currentCategory = "early_game_1";
+    private string lastUsedCategory = "";
     private int currentNewsIndex = 0;
 
     void Start()
@@ -71,26 +71,10 @@ public class NewsTicker : MonoBehaviour
         }
     }
 
-    /*
-    string CheckSpecialEvents()
-    {
-
-    }
-    */
-
     void UpdateNewsCategory()
     {
         int month = GameManager.instance.currentMonth;
-
-        /*
-        // Check for special events first
-        string specialEvent = CheckSpecialEvents();
-        if (!string.IsNullOrEmpty(specialEvent))
-        {
-            currentCategory = specialEvent;
-            return;
-        }
-        */
+        // Note: Wasp performance is the percentage of hosts already killed
 
         if (month == 1)
         {
@@ -100,34 +84,46 @@ public class NewsTicker : MonoBehaviour
         {
             currentCategory = "early_game_2";
         }
-        // late game win/loss
-        else if (month > 10)
+        else// Months 4-10 require adaptable news feed
         {
-            float waspPerformance = GameManager.instance.maxHostCount / GameManager.instance.currentHostCount;
-            if (waspPerformance >= 0.95f)
+            float waspPerformance = 1f - ((float)GameManager.instance.currentHostCount / GameManager.instance.maxHostCount);
+
+            if (month >= 4 && month <= 6)
             {
-                currentCategory = "late_game_win";
+                if (waspPerformance >= 0.15f)
+                {
+                    currentCategory = "mid_game_good";
+                    Debug.Log("News- Ahead of Schedule");
+                }
+                else if (waspPerformance <= 0.04f)
+                {
+                    currentCategory = "mid_game_bad";
+                    Debug.Log("News- Behind Schedule");
+                }
+                else
+                    currentCategory = "mid_game";
             }
-            else if (waspPerformance <= 0.65f)
+            else if (month >= 7 && month <= 9)
             {
-                currentCategory = "late_game_loss";
+                if (waspPerformance >= 0.5f)
+                {
+                    currentCategory = "mid_game_good";
+                    Debug.Log("News- Ahead of Schedule");
+                }
+                else if (waspPerformance <= 0.15f)
+                {
+                    currentCategory = "mid_game_bad";
+                    Debug.Log("News- Behind Schedule");
+                }
+                else
+                    currentCategory = "mid_game";
             }
-        }
-        else
-        {
-            // Determine if the wasps are performing well or poorly
-            float waspPerformance = GameManager.instance.maxHostCount / GameManager.instance.currentHostCount;
-            if (waspPerformance >= 0.7f)
+            else//Month 10
             {
-                currentCategory = "mid_game_good";
-            }
-            else if (waspPerformance <= 0.3f)
-            {
-                currentCategory = "mid_game_bad";
-            }
-            else
-            {
-                currentCategory = "mid_game";
+                if (waspPerformance >= 0.94f)
+                    currentCategory = "late_game_win";
+                else if (waspPerformance <= 0.69f)
+                    currentCategory = "late_game_loss";
             }
         }
     }
@@ -136,11 +132,25 @@ public class NewsTicker : MonoBehaviour
     {
         List<string> newsList = GetNewsList();
 
-        if (newsList != null && newsList.Count > 0)
+        if (newsList == null || newsList.Count == 0)
         {
-            newsText.text = newsList[currentNewsIndex];
-            currentNewsIndex = (currentNewsIndex + 1) % newsList.Count;
+            newsText.text = "";
+            currentNewsIndex = 0;
+            return;
         }
+
+        // Reset index only if the category actually changed
+        if (currentCategory != lastUsedCategory)
+        {
+            currentNewsIndex = 0;
+            lastUsedCategory = currentCategory;
+        }
+
+        // Prevent index out of bounds
+        currentNewsIndex = currentNewsIndex % newsList.Count;
+
+        newsText.text = newsList[currentNewsIndex];
+        currentNewsIndex = (currentNewsIndex + 1) % newsList.Count;
     }
 
     List<string> GetNewsList()
@@ -151,30 +161,24 @@ public class NewsTicker : MonoBehaviour
         if (currentCategory == "early_game_2") return newsContainer.early_game_2;
         if (currentCategory == "late_game_win") return newsContainer.late_game_win;
         if (currentCategory == "late_game_loss") return newsContainer.late_game_loss;
-        if (currentCategory.StartsWith("mid_game"))
+        if (currentCategory == "mid_game")
         {
-            List<string> combined = new List<string>();
-
-            // Always add general news
             if (newsContainer.mid_game.ContainsKey("general"))
-            {
-                combined.AddRange(newsContainer.mid_game["general"]);
-            }
-
-            // Add performance-based news if applicable
-            if (currentCategory == "mid_game_good" && newsContainer.mid_game.ContainsKey("good_performance"))
-            {
-                combined.AddRange(newsContainer.mid_game["good_performance"]);
-            }
-            else if (currentCategory == "mid_game_bad" && newsContainer.mid_game.ContainsKey("bad_performance"))
-            {
-                combined.AddRange(newsContainer.mid_game["bad_performance"]);
-            }
-
-            return combined;
+                return newsContainer.mid_game["general"];
+        }
+        else if (currentCategory == "mid_game_good")
+        {
+            if (newsContainer.mid_game.ContainsKey("good_performance"))
+                return newsContainer.mid_game["good_performance"];
+        }
+        else if (currentCategory == "mid_game_bad")
+        {
+            if (newsContainer.mid_game.ContainsKey("bad_performance"))
+                return newsContainer.mid_game["bad_performance"];
         }
 
         return null;
     }
 }
+
 
