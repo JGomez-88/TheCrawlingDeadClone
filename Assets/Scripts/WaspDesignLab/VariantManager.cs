@@ -22,6 +22,7 @@ public class VariantManager : MonoBehaviour
 
     private void Awake()
     {
+        inputHandler.SetPlaceholderText("Species " + defaultTitles[variantID % 26]);
         instance = this;
     }
     void Start()

@@ -56,20 +56,14 @@ public class GameManager : MonoBehaviour
         instance = this;
         enableWDLKeyToggle = false;
 
-        SaveData.current = (SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save");
+        //SaveData.current = (SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save");
         
         if (SaveData.current == null)
         {
             SaveData.current = SaveData.curr;
         }
 
-        if (SaveData.current.prof.loaded == 1)
-        {
-            Debug.Log("LOADING DATA");
-            OnLoad();
-            SaveData.current.setUnLoad();
-        }
-        
+     
         // Difficulty settings adjustments
         if (GlobalSettings.difficulty == GameDifficulty.Easy)
         {
@@ -88,8 +82,15 @@ public class GameManager : MonoBehaviour
         {
             startAutoSave();
         }
+
+        if (SaveData.current.prof.loaded == 1)
+        {
+            Debug.Log("LOADING DATA");
+            StartCoroutine(startLoad());
+        }
+
     }
-    
+
     public void EnableTutorialMode() => tutorialModeOn = true;
     public void DisableTutorialMode() => tutorialModeOn = false;
 
@@ -119,6 +120,14 @@ public class GameManager : MonoBehaviour
     public void DisableTimerInteractables()
     {
         hudInteractable.interactable = false;
+    }
+
+    IEnumerator startLoad()
+    {
+        Debug.Log("START LOAD");
+        yield return new WaitForSeconds(2.5f);
+        OnLoad();
+        SaveData.current.setUnLoad();
     }
 
     IEnumerator autosave()
@@ -164,6 +173,8 @@ public class GameManager : MonoBehaviour
         {
             SaveData.current.prof.wasps[i].pop[0] = VariantManager.instance.variants[i].population;
         }
+
+        SaveData.current.saveGame();
         // Serialize new Data
         SerializationManager.Save("cSave", SaveData.current);
     }

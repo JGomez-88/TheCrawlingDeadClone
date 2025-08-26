@@ -31,8 +31,9 @@ public class PlayerProf
 {
     // Basic Info
 
-    public int difficulty = 1;
-    public int  loaded;
+    public int difficulty;
+    public int loaded;
+    public bool cantLoad;
  
 
     // Wasp data
