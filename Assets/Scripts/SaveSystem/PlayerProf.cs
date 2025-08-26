@@ -32,8 +32,8 @@ public class PlayerProf
     // Basic Info
 
     public int difficulty = 1;
-    public int  loaded = 0;
-
+    public int  loaded;
+ 
 
     // Wasp data
     public List<wasp> wasps;

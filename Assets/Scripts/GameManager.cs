@@ -56,10 +56,16 @@ public class GameManager : MonoBehaviour
         instance = this;
         enableWDLKeyToggle = false;
 
-        SaveData.current = SaveData.curr;
+        SaveData.current = (SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save");
+        
+        if (SaveData.current == null)
+        {
+            SaveData.current = SaveData.curr;
+        }
 
         if (SaveData.current.prof.loaded == 1)
         {
+            Debug.Log("LOADING DATA");
             OnLoad();
             SaveData.current.setUnLoad();
         }
