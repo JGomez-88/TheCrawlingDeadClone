@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Build.Content;
 using UnityEngine;
 
 
@@ -41,9 +42,33 @@ public class SaveData
     public PlayerProf prof;
 
 
+    public void setLoad()
+    {
+        current.prof.loaded = 1;
+    }
+
+    public void setUnLoad()
+    {
+        current.prof.loaded = 0;
+    }
+
     // Just to setup Game Values
     public void saveGame()
     {
+
+        if (GlobalSettings.difficulty == GameDifficulty.Easy)
+        {
+            prof.difficulty = 1;
+        }
+        if (GlobalSettings.difficulty == GameDifficulty.Normal)
+        {
+            prof.difficulty = 2;
+        }
+        if (GlobalSettings.difficulty == GameDifficulty.Hard)
+        {
+            prof.difficulty = 3;
+        }
+
 
         // Game Manager Values
         prof.currPoints = GameManager.instance.genomePoints;

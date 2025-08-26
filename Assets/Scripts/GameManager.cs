@@ -57,6 +57,12 @@ public class GameManager : MonoBehaviour
         enableWDLKeyToggle = false;
 
         SaveData.current = SaveData.curr;
+
+        if (SaveData.current.prof.loaded == 1)
+        {
+            OnLoad();
+            SaveData.current.setUnLoad();
+        }
         
         // Difficulty settings adjustments
         if (GlobalSettings.difficulty == GameDifficulty.Easy)
@@ -124,7 +130,7 @@ public class GameManager : MonoBehaviour
 
             i++;
 
-            if (i >= 300 )
+            if (i >= 120 )
             {
                 OnSave();
                 Debug.Log("Saving now");
