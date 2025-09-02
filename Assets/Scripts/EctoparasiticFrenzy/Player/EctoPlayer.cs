@@ -87,11 +87,20 @@ public class EctoPlayer : MonoBehaviour
         Gizmos.DrawWireSphere(playerOvipositor.transform.position, infectionRadius);
     }
 
+    // updated collision handler
     public void CollisionHandler()
     {
-        Collider2D collider = Physics2D.OverlapCircle(playerOvipositor.transform.position, infectionRadius);
-        
-        EctoHost host = collider?.GetComponent<EctoHost>();
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(playerOvipositor.transform.position, infectionRadius);
+        EctoHost host = null;
+        foreach (var col in colliders)
+        {
+            var potentialHost = col.GetComponent<EctoHost>();
+            if (potentialHost != null)
+            {
+                host = potentialHost;
+                break;
+            }
+        }
 
         if (host != null && Input.GetKeyDown(KeyCode.Mouse0) && canInfect)
         {
@@ -152,8 +161,17 @@ public class EctoPlayer : MonoBehaviour
     {
         if (!canInfect) return;
 
-        Collider2D collider = Physics2D.OverlapCircle(playerOvipositor.position, infectionRadius);
-        EctoHost host = collider?.GetComponent<EctoHost>();
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(playerOvipositor.transform.position, infectionRadius);
+        EctoHost host = null;
+        foreach (var col in colliders)
+        {
+            var potentialHost = col.GetComponent<EctoHost>();
+            if (potentialHost != null)
+            {
+                host = potentialHost;
+                break;
+            }
+        }
 
         if (host != null)
         {

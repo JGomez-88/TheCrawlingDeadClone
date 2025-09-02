@@ -14,6 +14,7 @@ public class InsideOutPlayer : MonoBehaviour
 
     private PlayerControls controls;
     private Vector2 moveInput;
+    public Vector2 CurrentInput => moveInput;
 
     private void Awake()
     {
