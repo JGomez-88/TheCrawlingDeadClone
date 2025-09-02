@@ -47,7 +47,7 @@ public class GameManager : MonoBehaviour
     public int popupGPAward = 500;
 
     public bool load = false;
-    public bool doAutoSave = false;
+    public bool doAutoSave = true;
     [SerializeField]
     private RegionInfoBox regions;
 
