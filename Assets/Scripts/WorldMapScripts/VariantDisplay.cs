@@ -86,7 +86,7 @@ public class VariantDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (scrollViewContent.transform.childCount > 9)
             AchievementManager.Instance.UnlockAchievementByName("Ultimate Swarm");
 
-        if (!isDestroying && variant.population == 0)
+        if (!isDestroying && variant.population <= 0)
             {
                 isDestroying = true;
                 StartCoroutine(DestroyVariant(2f));

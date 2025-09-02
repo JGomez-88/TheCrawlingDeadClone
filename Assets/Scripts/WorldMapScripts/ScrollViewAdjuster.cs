@@ -17,9 +17,12 @@ public class ScrollViewAdjuster : MonoBehaviour
     public WaspCamera waspCam;
     private int numberOfItems;
 
+    public GameObject Traitweb;
+
     void Start()
     {
         variantManager = GameObject.FindObjectOfType<VariantManager>();
+        Traitweb.SetActive(false);
     }
 
     void AdjustScrollViewSize()
@@ -48,11 +51,37 @@ public class ScrollViewAdjuster : MonoBehaviour
         display.SetVariantData(variant, variantManager.variants.Count);
 
         // Capture wasp and assign it to the RawImage
-        Texture2D capturedTexture = waspCam.CaptureAndShow();
-        RawImage rawImage = objInstance.GetComponentInChildren<RawImage>();
-        if (rawImage != null)
+
+        // If they are being loaded in
+        if (GameManager.instance.load == true)
         {
-            rawImage.texture = capturedTexture;
+            // make sure the wasp container is free
+            Traitweb.SetActive(true);
+
+            // Load the correct wasp
+            variantManager.SetTraits(variant);
+
+            // capture the wasp
+
+            Texture2D capturedTexture = waspCam.CaptureAndShow();
+            RawImage rawImage = objInstance.GetComponentInChildren<RawImage>();
+            if (rawImage != null)
+            {
+                rawImage.texture = capturedTexture;
+            }
+
+            variantManager.resetTraits();
+            Traitweb.SetActive(false);
+        }
+        // wasps are being made
+        else 
+        {
+            Texture2D capturedTexture = waspCam.CaptureAndShow();
+            RawImage rawImage = objInstance.GetComponentInChildren<RawImage>();
+            if (rawImage != null)
+            {
+                rawImage.texture = capturedTexture;
+            }
         }
 
         Canvas.ForceUpdateCanvases();
@@ -60,5 +89,14 @@ public class ScrollViewAdjuster : MonoBehaviour
 
         // add to the total instance variants list in the scroll view
         instanceList.Add(objInstance);
+    }
+
+    public void RemoveItems() 
+    {
+        for (int i = 0; i < instanceList.Count; i++) 
+        {
+            Destroy(instanceList[i].gameObject);
+        }
+        instanceList.Clear();
     }
 }

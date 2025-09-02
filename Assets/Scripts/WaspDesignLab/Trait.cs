@@ -47,6 +47,19 @@ public class Trait : MonoBehaviour
             spriteRenderer.sprite = images[(int)status];
         }
     }
+
+    public void LoadTrait()
+    {
+        // Updates wasp cosmetics
+        foreach (GameObject bodyPart in cosmeticsActivating)
+        {
+            bodyPart.SetActive(true); // Activate all body parts in list
+        }
+        foreach (GameObject bodyPart in cosmeticsDeactivating)
+        {
+            bodyPart.SetActive(false); // Deactivate all body parts in this list
+        }
+    }
     
     // Purchases trait if player has enough gp and its available. Returns: 0- Purchase failed, 1- Purchase success, 2- Refund, 3- Can't sell
     public int purchaseTrait()

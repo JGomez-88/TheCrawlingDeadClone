@@ -12,7 +12,7 @@ public class RegionInfoBox : MonoBehaviour
     [SerializeField] private Button exitInfoButton;
     [SerializeField] private TextMeshProUGUI regionInfoMesh;
     [SerializeField] private VariantManager variantManager;
-    [SerializeField] private List<Region> regions;
+    [SerializeField] public List<Region> regions;
     [SerializeField] private Image regionPreview;
     public Sprite mountainPreview;
     public Sprite fieldPreview;
@@ -123,5 +123,32 @@ public class RegionInfoBox : MonoBehaviour
         //variantManager.AddVariantToScrollView();
     }
 
-    
+    public void LoadVariant(int i , int loc , Region select)
+    {
+        // get the last made variant and initialize that index spot to 1 since there is 1 wasp of that variant inside the region now
+        select.regionVariantCounts[i] = SaveData.current.prof.wasps[i].location[loc];//variantManager.variants[i].population;
+        variantManager.variants[i].currentOccupiedRegion.Add(selectedRegion);
+        select.variantsInRegion.Add(variantManager.variants[i]);
+        variantManager.variants[i].timeReleased = GlobalTimer.Instance.timeElapsed;
+
+        //Debug.Log("gttttttttttttttttt");
+
+        // creates particle in each region
+        for (i = 0; i < regions.Count; i++)
+        {
+            int colorIndex = (i) % particleColors.Length;
+            regions[i].CreateParticle(particleColors[colorIndex], 0f);
+        }
+
+        // allow user actions again and close region info
+        GameManager.instance.needsToReleaseVariant = false;
+        //if (!MiniGameHandler.instance.MiniGameTriggerCheck)
+        GlobalTimer.Instance.SetPause(false);
+        regionInfoBox.SetActive(false);
+
+        // add variant into the scroll view
+        //variantManager.AddVariantToScrollView();
+    }
+
+
 }
