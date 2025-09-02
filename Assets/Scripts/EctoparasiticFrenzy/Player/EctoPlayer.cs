@@ -180,18 +180,18 @@ public class EctoPlayer : MonoBehaviour
 
             if (host.tag == "Caterpillar")
             {
-                if (traits["Idio"]) EctoGameManager.instance.score += 2;
-                else EctoGameManager.instance.score += 1;
+                if (traits["Idio"]) EctoGameManager.instance.score += 3;
+                else EctoGameManager.instance.score += 2;
             }
             if (host.tag == "Aphid")
             {
-                if (traits["Idio"]) EctoGameManager.instance.score += 4;
-                else EctoGameManager.instance.score += 3;
+                if (traits["Idio"]) EctoGameManager.instance.score += 5;
+                else EctoGameManager.instance.score += 4;
             }
             if (host.tag == "Beetle")
             {
-                if (traits["Idio"]) EctoGameManager.instance.score += 3;
-                else EctoGameManager.instance.score += 2;
+                if (traits["Idio"]) EctoGameManager.instance.score += 4;
+                else EctoGameManager.instance.score += 3;
             }
 
             StartCoroutine(AttackCoolDown());

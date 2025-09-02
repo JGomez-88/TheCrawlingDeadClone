@@ -66,7 +66,7 @@ public class EctoAnt : EctoAI, EctoHazardDamage
             {
                 HazardDamage();
                 EctoGameManager.instance.antsHit += 1;
-                EctoGameManager.instance.score -= 5;
+                EctoGameManager.instance.score -= 3;
             }
         }
         

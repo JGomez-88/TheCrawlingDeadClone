@@ -26,16 +26,16 @@ public class CC_BeetleManager : MonoBehaviour
         switch (difficulty)
         {
             case GameDifficulty.Easy:
-                lingerTime = 9f;
+                lingerTime = 5f;
                 targetScale = 25;
                 break;
             case GameDifficulty.Normal:
-                lingerTime = 4.5f;
+                lingerTime = 3f;
                 targetScale = 21;
                 break;
             case GameDifficulty.Hard:
-                lingerTime = 3.5f;
-                targetScale = 15;
+                lingerTime = 2.5f;
+                targetScale = 17;
                 break;
         }
         if (FindObjectOfType<CC_GameManager>().hasOviStrengthTrait == true)

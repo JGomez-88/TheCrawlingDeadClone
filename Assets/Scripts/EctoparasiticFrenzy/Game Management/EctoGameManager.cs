@@ -123,7 +123,7 @@ public class EctoGameManager : MonoBehaviour
 
         if (roundTime < 15)
         {
-            maximumEnemies = 7;
+            maximumEnemies = 6;
         }
         if (roundTime < 0)
         {
@@ -233,7 +233,7 @@ public class EctoGameManager : MonoBehaviour
     private void EndGameStatusReportHandler()
     {
         if (calculationsComplete) return;
-        genomePointsEarned = Math.Max(score * 63, 0);
+        genomePointsEarned = Math.Max(score * 75, 0);
         beetlesInfectedText.text = beetlesInfected.ToString();
         caterpillarsInfectedText.text = caterpillarsInfected.ToString();
         aphidsInfectedText.text = aphidsInfected.ToString();
