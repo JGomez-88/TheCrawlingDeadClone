@@ -33,8 +33,8 @@ public class EctoHost : EctoAI
             case GameDifficulty.Easy:
                 if (CompareTag("Caterpillar"))
                 {
-                    moveSpeed = 1f;
-                    infectedMoveSpeed = 3f;
+                    moveSpeed = 2f;
+                    infectedMoveSpeed = 4f;
                 }
                 else if (CompareTag("Beetle"))
                 {
@@ -50,8 +50,8 @@ public class EctoHost : EctoAI
             case GameDifficulty.Normal:
                 if (CompareTag("Caterpillar"))
                 {
-                    moveSpeed = 2f;
-                    infectedMoveSpeed = 4f;
+                    moveSpeed = 3f;
+                    infectedMoveSpeed = 5f;
                 }
                 else if (CompareTag("Beetle"))
                 {
@@ -67,8 +67,8 @@ public class EctoHost : EctoAI
             case GameDifficulty.Hard:
                 if (CompareTag("Caterpillar"))
                 {
-                    moveSpeed = 3f;
-                    infectedMoveSpeed = 5f;
+                    moveSpeed = 4f;
+                    infectedMoveSpeed = 6f;
                 }
                 else if (CompareTag("Beetle"))
                 {

@@ -117,7 +117,7 @@ public class CC_GameManager : MonoBehaviour
         FindObjectOfType<CC_BeetleManager>().End();
         //Destroy(FindObjectOfType<CC_BeetleStates>().gameObject);
         isGameRunning = false;
-        genomePointsEarned = score * 75;
+        genomePointsEarned = score * 65;
         genomePointText.text = genomePointsEarned.ToString();
         finalScoreNum.text = score.ToString();
         targetsHitNum.text = targetsHit.ToString();
