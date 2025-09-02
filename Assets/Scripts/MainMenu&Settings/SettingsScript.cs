@@ -211,7 +211,7 @@ public class SettingsScript : MonoBehaviour
         PlayerPrefs.SetInt("Keybind5", (int)boundKey5);
         PlayerPrefs.SetInt("Keybind6", (int)boundKey6);
         */
-        PlayerPrefs.SetInt("PauseWhileWDLIsOpen", pauseWhenWDLIsOpen.isOn ? 1 : 0);
+        PlayerPrefs.SetInt("PauseWhenWDLIsOpen", pauseWhenWDLIsOpen.isOn ? 1 : 0);
         PlayerPrefs.Save();
     }
 
@@ -220,7 +220,7 @@ public class SettingsScript : MonoBehaviour
         volumeSlider.value = PlayerPrefs.GetFloat("Volume", 0.75f);
         //resolutionDropdown.value = PlayerPrefs.HasKey("Resolution") ? PlayerPrefs.GetInt("Resolution") : initialResolutionIndex;
         //fullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
-        pauseWhenWDLIsOpen.isOn = PlayerPrefs.GetInt("PauseWhileWDLIsOpen", 1) == 1;
+        pauseWhenWDLIsOpen.isOn = PlayerPrefs.GetInt("PauseWhenWDLIsOpen", 1) == 1;
 
         /*
         boundKey1 = (KeyCode)PlayerPrefs.GetInt("Keybind1", (int)KeyCode.Space);
