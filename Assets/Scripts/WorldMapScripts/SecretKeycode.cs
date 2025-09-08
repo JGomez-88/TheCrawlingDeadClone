@@ -12,6 +12,7 @@ public class SecretKeycode : MonoBehaviour
 
     // The Barb-ami Code
     // UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A R B START!
+    /*
     private KeyCode[] secretSequence = new KeyCode[]
     {
         KeyCode.UpArrow,
@@ -28,12 +29,11 @@ public class SecretKeycode : MonoBehaviour
         KeyCode.B,
         KeyCode.Return
     };
-
+    private int sequenceIndex = 0;
+    */
+    
     //Cheat "code" for mobile (hit all buttons in sequence)
     private static bool button1isPressed, button2isPressed, button3isPressed, button4isPressed;
-
-    private int sequenceIndex = 0;
-
     void Start()
     {
         if (PlayerPrefs.GetInt("SecretCodeUsed", 0) == 1)
@@ -41,6 +41,7 @@ public class SecretKeycode : MonoBehaviour
 
         resetButtons();
     }
+    /*
     void Update()
     {
         // Index through the array for every correct key
@@ -63,7 +64,7 @@ public class SecretKeycode : MonoBehaviour
             }
         }
     }
-
+    */
     void AwardGenomePoints()
     {
         GameManager.instance.genomePoints += numPointsAwarded;
