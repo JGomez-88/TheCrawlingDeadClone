@@ -46,10 +46,20 @@ public class EctoAnt : EctoAI, EctoHazardDamage
 
     protected override void Update()
     {
-        base.Update();
-        stateMachine.currentState.Update();
+        if (transform.position.x < -17f || transform.position.x > 17)
+        {
+            if (EctoGameManager.instance != null)
+            {
+                EctoGameManager.instance.currentAntCount = Mathf.Max(0, EctoGameManager.instance.currentAntCount - 1);
+            }
+            Destroy(gameObject);
+            return;
+        }
+        if (stateMachine != null && stateMachine.currentState != null)
+        {
+            stateMachine.currentState.Update();
+        }
     }
-
 
     public void HazardDamage()
     {

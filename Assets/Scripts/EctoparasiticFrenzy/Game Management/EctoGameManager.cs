@@ -85,6 +85,10 @@ public class EctoGameManager : MonoBehaviour
     [SerializeField] private TMP_Text totalScore;
     private bool calculationsComplete = false;
 
+    [Header("Ant Spawning")]
+    public int maxAnts = 0;
+    public int currentAntCount = 0;
+
     public event Action gameStarted, gameOver;
     private void Awake()
     {
@@ -125,12 +129,60 @@ public class EctoGameManager : MonoBehaviour
         {
             maximumEnemies = 6;
         }
+        
+        // Handles ant spawning based on difficulty
+        GameDifficulty difficulty = GlobalSettings.difficulty;
+
+        switch (difficulty)
+        {
+            case GameDifficulty.Easy:
+                if (roundTime < 25)
+                {
+                    maxAnts = 1;
+                }
+                if (roundTime < 15)
+                {
+                    maxAnts = 2;
+                }
+
+                break;
+            
+            case GameDifficulty.Normal:
+                if (roundTime < 25)
+                {
+                    maxAnts = 1;
+                }
+                if (roundTime < 15)
+                {
+                    maxAnts = 2;
+                }
+                if (roundTime < 10)
+                {
+                    maxAnts = 3;
+                }
+                break;
+
+            case GameDifficulty.Hard:
+                if (roundTime < 30)
+                {
+                    maxAnts = 1;
+                }
+                if (roundTime < 20)
+                {
+                    maxAnts = 2;
+                }
+                if (roundTime < 15)
+                {
+                    maxAnts = 3;
+                }
+                break;
+        }
         if (roundTime < 0)
         {
             StopGameHandler();
         }
-    }
 
+    }
 
     #region Handlers
     public void StartGameButton()
@@ -278,6 +330,8 @@ public class EctoGameManager : MonoBehaviour
         caterpillarsInfected = 0;
         aphidsInfected = 0;
         antsHit = 0;
+        currentAntCount = 0;
+        maxAnts = 0;
         calculationsComplete = false;
         endMenu.SetActive(false);
         startMenu.SetActive(false);

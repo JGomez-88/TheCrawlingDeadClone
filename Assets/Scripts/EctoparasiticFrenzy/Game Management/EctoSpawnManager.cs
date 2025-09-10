@@ -9,6 +9,9 @@ public class EctoSpawnManager : MonoBehaviour
     public GameObject[] enemies;
 
     [SerializeField] private float spawnRate;
+    [SerializeField] private float antSpawnRate = 2f;
+    [SerializeField] private GameObject antPrefab;
+
 
     void Start()
     {
@@ -25,10 +28,12 @@ public class EctoSpawnManager : MonoBehaviour
     private void StartSpawning()
     {
         StartCoroutine("SpawnHandler");
+        StartCoroutine("AntSpawner");
     }
     private void StopSpawning()
     {
         StopCoroutine("SpawnHandler");
+        StopCoroutine("AntSpawner");
     }
 
     IEnumerator SpawnHandler()
@@ -52,6 +57,26 @@ public class EctoSpawnManager : MonoBehaviour
                 }
 
             }
+        }
+    }
+
+    IEnumerator AntSpawner()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(antSpawnRate);
+
+            if (EctoGameManager.instance.currentAntCount < EctoGameManager.instance.maxAnts)
+            {
+                Transform antSpawner = spawners[Random.Range(0, spawners.Length)];
+                GameObject ant = Instantiate(antPrefab, antSpawner.position, Quaternion.identity);
+                EctoGameManager.instance.currentAntCount++;
+                
+                Debug.Log("Ant spawned! Current ants: " + EctoGameManager.instance.currentAntCount);
+
+            }
+
+
         }
     }
 }

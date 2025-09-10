@@ -2333,8 +2333,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Use your mouse to control your ovipositor up and down. Once your ovipositor
-    is over a host, click the left mouse button to infect!
+  m_text: 'Use your thumb and drag up and down to control your ovipositor. Once your
+    ovipositor is over a host, press the attack button to infect!
 
 
 
@@ -5210,11 +5210,12 @@ MonoBehaviour:
   - {fileID: 8081846550266042752}
   - {fileID: 1616128542210286028}
   enemies:
-  - {fileID: 6529841198110607183, guid: 7544ac83c6e651b41bdb9a7a8e15d3a8, type: 3}
   - {fileID: 5197892725173549317, guid: 1c5f6ced8312a6f43b128ede6421b8e1, type: 3}
   - {fileID: 5688798389766733337, guid: f1b01698e75be234a81f88bea7358925, type: 3}
   - {fileID: 3738357961208817131, guid: 065877a88844e3540b4a690ff761870e, type: 3}
   spawnRate: 1
+  antSpawnRate: 3
+  antPrefab: {fileID: 6529841198110607183, guid: 7544ac83c6e651b41bdb9a7a8e15d3a8, type: 3}
 --- !u!1 &4809249002026921450
 GameObject:
   m_ObjectHideFlags: 0
@@ -5311,6 +5312,8 @@ MonoBehaviour:
   antsHit: 0
   antsHitText: {fileID: 2419634771592373779}
   totalScore: {fileID: 579530180265259412}
+  maxAnts: 0
+  currentAntCount: 0
 --- !u!82 &3618031631414257543
 AudioSource:
   m_ObjectHideFlags: 0
