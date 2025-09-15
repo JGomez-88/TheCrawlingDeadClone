@@ -78,10 +78,12 @@ public class GameManager : MonoBehaviour
             genomePointsMult = 0.35f;
         }
 
+        /*
         if (doAutoSave == true)
         {
             startAutoSave();
         }
+        */
 
         if (SaveData.current.prof.loaded == 1)
         {

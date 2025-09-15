@@ -11,11 +11,10 @@ public class MainMenuScript : MonoBehaviour
     public GameObject closeCreditsButton;
     public Button continueButton;
 
-    private bool haveSave;
 
     private void Awake()
     {
-        //haveSave = true;
+        // make sure that the save file exists
         if ((SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save") == null)
         {
             continueButton.interactable = false;
