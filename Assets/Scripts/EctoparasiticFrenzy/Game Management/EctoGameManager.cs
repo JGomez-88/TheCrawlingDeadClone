@@ -294,7 +294,7 @@ public class EctoGameManager : MonoBehaviour
 
         // High score
         FindObjectOfType<HighScoreManager>().NewScoreHandler("EctoparasiticFrenzy", genomePointsEarned);
-        if (genomePointsEarned >= 5500)
+        if (genomePointsEarned >= 4000)
             AchievementManager.Instance.UnlockAchievementByName("Scoring Frenzy");
 
         calculationsComplete = true;

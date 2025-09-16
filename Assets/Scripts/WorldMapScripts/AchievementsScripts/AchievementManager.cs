@@ -91,7 +91,7 @@ public class AchievementManager : MonoBehaviour
 
         bool allUnlocked = IsUnlocked(GetAchievementByName("Flawless Precision")) &&
                             IsUnlocked(GetAchievementByName("Ultimate Accuracy")) &&
-                            IsUnlocked(GetAchievementByName("High Speed")) &&
+                            //IsUnlocked(GetAchievementByName("High Speed")) &&
                             IsUnlocked(GetAchievementByName("Internal Expert")) &&
                             IsUnlocked(GetAchievementByName("Scoring Frenzy")) &&
                             IsUnlocked(GetAchievementByName("Impeccable Invasion"));
