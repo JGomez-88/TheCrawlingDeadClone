@@ -6,6 +6,16 @@ using UnityEngine.UI;
 public class IntroAndTutorialHandler : MonoBehaviour
 {
     public static IntroAndTutorialHandler instance;
+    
+    [SerializeField]
+    private GameObject[] minigamePopupRegions;
+    
+    [SerializeField]
+    private GameObject[] minigamePopupHighlightRegions;
+    
+    [SerializeField]
+    private GameObject minigameTutorial;
+    
     [SerializeField]
     private GameObject openWDLTutorial;
 
@@ -13,16 +23,22 @@ public class IntroAndTutorialHandler : MonoBehaviour
     private GameObject wdlIntro;
 
     [SerializeField]
-    private GameObject WorldMapRegionInfoTutorial;
+    private GameObject worldMapRegionInfoTutorial;
 
     [SerializeField]
-    private GameObject WorldMapTimeInfo;
+    private GameObject worldMapVariantTrackerTutorial;
+    
+    [SerializeField]
+    private GameObject scrollViewHighlight;
+    
+    [SerializeField]
+    private GameObject worldMapTimeTrackerTutorial;
+    
+    [SerializeField]
+    private GameObject worldMapEndTutorial;
 
     [SerializeField]
     private GameObject worldMapReleaseWaspTutorial;
-
-    [SerializeField]
-    private GameObject worldMapRegionInfoTutorial;
 
     [SerializeField]
     private Button releaseWasp;
@@ -34,18 +50,57 @@ public class IntroAndTutorialHandler : MonoBehaviour
 
     [SerializeField]
     private GameObject scrollViewFollowHighlight;
+    
+    private int activeRegion = -1;
 
     private void Awake()
     {
         instance = this;
     }
+    
     public void ContinueWorldMapTutorial()
     {
-        if (WorldMapRegionInfoTutorial.activeSelf)
+        if (worldMapRegionInfoTutorial.activeSelf)
         {
-            WorldMapTimeInfo.SetActive(true);
-            WorldMapRegionInfoTutorial.SetActive(false);
+            worldMapVariantTrackerTutorial.SetActive(true);
+            worldMapRegionInfoTutorial.SetActive(false);
             //releaseWasp.interactable = false;
+        }
+    }
+    
+    public void Update()
+    {
+    	
+    	if (minigamePopupRegions.Length != minigamePopupHighlightRegions.Length)
+            return;
+    	    
+        for (int i = 0; i < minigamePopupRegions.Length; i++)
+        {
+            if (minigamePopupRegions[i].activeSelf)
+            {
+            	GlobalTimer.Instance.isPaused = true;
+            
+                worldMapVariantTrackerTutorial.SetActive(false);
+            	worldMapTimeTrackerTutorial.SetActive(false);
+            	worldMapEndTutorial.SetActive(false);
+            	scrollViewHighlight.SetActive(false);
+            	
+            	minigamePopupHighlightRegions[i].SetActive(true);
+            	minigameTutorial.SetActive(true);
+            	activeRegion = i;
+            }
+            else
+            {
+                // if active region gets deactivated
+                if (i == activeRegion)
+                {
+                    minigameTutorial.SetActive(false);
+                    minigamePopupHighlightRegions[i].SetActive(false);
+            	    activeRegion = -1;
+            	    
+            	    this.gameObject.SetActive(false);
+                }
+            }
         }
     }
 
