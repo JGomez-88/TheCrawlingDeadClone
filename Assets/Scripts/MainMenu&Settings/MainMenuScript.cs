@@ -2,12 +2,26 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenuScript : MonoBehaviour
 {
     public GameObject credits;
     public GameObject openCreditsButton;
     public GameObject closeCreditsButton;
+    public Button continueButton;
+
+
+    private void Awake()
+    {
+        // make sure that the save file exists
+        if ((SaveData)SerializationManager.Load(Application.persistentDataPath + "/saves/cSave.save") == null)
+        {
+            continueButton.interactable = false;
+        }
+    }
+
+
     private void PlayGame ()
     {
         Debug.Log("Starting game...");

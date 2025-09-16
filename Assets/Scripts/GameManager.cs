@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
     public bool doAutoSave = true;
     [SerializeField]
     private RegionInfoBox regions;
+    private bool canSave = false;
 
     private void Awake()
     {
@@ -78,10 +80,12 @@ public class GameManager : MonoBehaviour
             genomePointsMult = 0.35f;
         }
 
+        /*
         if (doAutoSave == true)
         {
             startAutoSave();
         }
+        */
 
         if (SaveData.current.prof.loaded == 1)
         {
@@ -122,6 +126,15 @@ public class GameManager : MonoBehaviour
         hudInteractable.interactable = false;
     }
 
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (hasFocus == false && canSave == true)
+        {
+            OnSave();
+            Debug.Log("Saving now");
+        }
+    }
+
     IEnumerator startLoad()
     {
         Debug.Log("START LOAD");
@@ -158,6 +171,7 @@ public class GameManager : MonoBehaviour
     public void startAutoSave()
     {
         StartCoroutine(autosave());
+        canSave = true;
     }
 
     public void OnSave()

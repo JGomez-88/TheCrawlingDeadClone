@@ -4696,6 +4696,7 @@ MonoBehaviour:
   credits: {fileID: 938202926}
   openCreditsButton: {fileID: 1530230645}
   closeCreditsButton: {fileID: 2012112353}
+  continueButton: {fileID: 1937560961}
 --- !u!1 &1577628687
 GameObject:
   m_ObjectHideFlags: 0
