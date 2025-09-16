@@ -131,7 +131,7 @@ public class CC_GameManager : MonoBehaviour
 
         // High score
         FindObjectOfType<HighScoreManager>().NewScoreHandler("CrackChitin", genomePointsEarned);
-        if (genomePointsEarned >= 5250)
+        if (genomePointsEarned >= 4500)
             AchievementManager.Instance.UnlockAchievementByName("Ultimate Accuracy");
     }
 

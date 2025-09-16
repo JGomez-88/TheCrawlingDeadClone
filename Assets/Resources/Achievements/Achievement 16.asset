@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Achievement 16
   m_EditorClassIdentifier: 
   achievementName: Scoring Frenzy
-  description: Achieve a score of at least 5500 in Ectoparasitic Frenzy
+  description: Achieve a score of at least 4000 in Ectoparasitic Frenzy
   icon: {fileID: 21300000, guid: 1b34d002beb14b446aa8c642e97bd7b4, type: 3}
