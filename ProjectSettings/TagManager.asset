@@ -17,6 +17,7 @@ TagManager:
   - Invader
   - Big Defender
   - Ghost
+  - Obstacle
   layers:
   - Default
   - TransparentFX

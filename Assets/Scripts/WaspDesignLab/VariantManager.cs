@@ -121,7 +121,7 @@ public class VariantManager : MonoBehaviour
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
-            if (newVariant.traits["Idio"] && minigames.name == "PestControl Minigame")
+            if (newVariant.traits["Idio"] && minigames.name == "ArachnidAdventureMinigame")
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
@@ -217,7 +217,7 @@ public class VariantManager : MonoBehaviour
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
-            if (newVariant.traits["Idio"] && minigames.name == "PestControl Minigame")
+            if (newVariant.traits["Idio"] && minigames.name == "ArachnidAdventureMinigame") //must change to include in popup chances
             {
                 newVariant.compatibleMiniGames.Add(minigames);
             }
