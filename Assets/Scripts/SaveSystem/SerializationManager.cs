@@ -54,6 +54,23 @@ public class SerializationManager
     }
 
 
+    public static bool DeleteSave(string saveName)
+    {
+        if (System.IO.File.Exists(saveName))
+        {
+            System.IO.File.Delete(saveName);
+        }
+        else
+        {
+            Debug.Log("Save Not Found");
+            return false;
+        }
+
+
+        return true; 
+    }
+
+
     public static BinaryFormatter GetBinaryFormatter()
     {
         BinaryFormatter formatter = new BinaryFormatter();
