@@ -81,7 +81,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 44.798645, y: -21.55835}
+  m_AnchoredPosition: {x: 44.798584, y: -21.55835}
   m_SizeDelta: {x: 1074.0449, y: 637.4558}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &819179755498114983
@@ -929,7 +929,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f809c8874bace4e289632dcf0c935e0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  web: {fileID: 1497816346232603265, guid: 203c26e0cef6e48c696968f0611f3b83, type: 3}
+  webTemplates:
+  - {fileID: 1497816346232603265, guid: 4fcf1da57ce392f4a898c9684b25695c, type: 3}
+  - {fileID: 1497816346232603265, guid: 1472bc0c44e5813499b7b0e3d623470a, type: 3}
   offset: 20
 --- !u!1 &988659841738579538
 GameObject:
@@ -6490,6 +6492,7 @@ MonoBehaviour:
     timeReleased: 0
   isGameActive: 0
   devMode: 1
+  lives: 0
   startMenu: {fileID: 5013580871549127465}
   endMenu: {fileID: 3380925316956991663}
   infoMenu: {fileID: 7052926717801383710}
@@ -7375,8 +7378,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 4598423121714355724}
   gameManager: {fileID: 3197490279080166257}
-  force: 4000
-  velocityLimit: 100
+  force: 1000
+  velocityLimit: 50
+  killOnBoundaryCollision: 0
+  respawnDelay: 1.5
+  invulnerabilityDelay: 1.5
 --- !u!1 &3648246962553500662
 GameObject:
   m_ObjectHideFlags: 0
@@ -13310,6 +13316,9 @@ MonoBehaviour:
   gameManager: {fileID: 3197490279080166257}
   force: 0
   velocityLimit: 0
+  killOnBoundaryCollision: 0
+  respawnDelay: 0
+  invulnerabilityDelay: 0
 --- !u!1 &6875082888344967997
 GameObject:
   m_ObjectHideFlags: 0
@@ -15435,7 +15444,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 44.798645, y: -21.55835}
+  m_AnchoredPosition: {x: 44.798584, y: -21.55835}
   m_SizeDelta: {x: 1074.0449, y: 637.4558}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4070406185757467590
@@ -17683,7 +17692,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 44.798645, y: -21.55835}
+  m_AnchoredPosition: {x: 44.798584, y: -21.55835}
   m_SizeDelta: {x: 1074.0449, y: 637.4558}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2690205512728656536

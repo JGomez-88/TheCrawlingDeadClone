@@ -15,6 +15,7 @@ public class ArachnidGameManager : MonoBehaviour
     public Variant variant;
     public bool isGameActive = false;
     public bool devMode = false; //CHANGE TO FALSE
+    public int lives;
 
     [Header("UI Elements")]
     public GameObject startMenu;
@@ -40,6 +41,7 @@ public class ArachnidGameManager : MonoBehaviour
     {
         NewGame();
         isGameActive = true;
+        lives = 3;
     }
     
     private void OnEnable()
@@ -134,6 +136,21 @@ public class ArachnidGameManager : MonoBehaviour
     {
         infoMenu.SetActive(false);
         startMenu.SetActive(true);
+    }
+
+    //Reduces the player's lives by 1. If Player lives = 0 then ends the game
+    public void loseLife()
+    {
+        lives--;
+        if (lives == 0)
+            GameOver();
+    }
+
+    //Marks pickup object and scores points
+    public void scorePickup(GameObject pickup)
+    {
+        //Add points for the pickup
+        //Change the pickup's state/image to mark it as marked and prevent it from being picked up again
     }
 
     // Closes down the minigame

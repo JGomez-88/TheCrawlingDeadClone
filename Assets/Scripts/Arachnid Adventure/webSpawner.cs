@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class webSpawner : MonoBehaviour
 {
-    public GameObject web;
+    public GameObject[] webTemplates;
+    public GameObject cocoon;
+    public GameObject spider;
     public float offset;
     private float timer = 0;
     void Start()
@@ -15,7 +17,7 @@ public class webSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (timer < 2)
+        if (timer < 5)
         {
             timer += Time.deltaTime;
         }
@@ -25,12 +27,19 @@ public class webSpawner : MonoBehaviour
             timer = 0;
         }
     }
-    
+
     void spawnWeb()
     {
         float lowestPoint = transform.position.y - offset;
         float highestPoint = transform.position.y + offset;
 
-        Instantiate(web, new Vector3(transform.position.x, Random.Range(lowestPoint, highestPoint), 0), transform.rotation);
+        int randomIndex = Random.Range(0, webTemplates.Length); //Get a random web template
+        int randomRotation = Random.Range(0, 2) * 180; //Flips the template upside down half the time
+
+        Instantiate(webTemplates[randomIndex], new Vector3(transform.position.x, transform.position.y, 0), Quaternion.Euler(randomRotation, 0, 0));
+        //Instantiate(webTemplates, new Vector3(transform.position.x, Random.Range(lowestPoint, highestPoint), 0), transform.rotation);
+
+        //Spawn cocoons and spiders
+        
     }
 }
