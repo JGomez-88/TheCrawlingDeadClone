@@ -424,6 +424,8 @@ public class Region : MonoBehaviour
 
     private void OnMouseOver()
     {
+    	if (GameManager.instance.menuOverlay) return;
+    	
         if (GameManager.instance.isEventTriggered) return;
 
         if (!GameManager.instance.needsToReleaseVariant)
@@ -489,6 +491,8 @@ public class Region : MonoBehaviour
 
     private void OnMouseDown()
     {
+    	if (GameManager.instance.menuOverlay) return;
+    
         if (GameManager.instance.isEventTriggered) return;
 
         regionInfoBox.gameObject.SetActive(true);

@@ -52,6 +52,8 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private RegionInfoBox regions;
     private bool canSave = false;
+    
+    public bool menuOverlay = false;
 
     private void Awake()
     {
