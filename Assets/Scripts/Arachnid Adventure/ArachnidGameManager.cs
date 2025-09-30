@@ -151,6 +151,7 @@ public class ArachnidGameManager : MonoBehaviour
     {
         //Add points for the pickup
         //Change the pickup's state/image to mark it as marked and prevent it from being picked up again
+        Debug.Log("Cocoon Marked!");
     }
 
     // Closes down the minigame

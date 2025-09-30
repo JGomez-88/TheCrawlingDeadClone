@@ -18,7 +18,6 @@ public class ArachnidPlayerScript : MonoBehaviour
     public float invulnerabilityDelay;
     void Start()
     {
-        //isGameActive = true;
         arachnidGame = gameManager.GetComponent<ArachnidGameManager>();
         isRespawning = false;
         isInvulnerable = false;
@@ -36,8 +35,8 @@ public class ArachnidPlayerScript : MonoBehaviour
             {
                 arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = true;
                 respawnTimer = 0f;
-                isInvulnerable = true;
                 isRespawning = false;
+                isInvulnerable = true;
                 //TODO: Respawn Wasp at the center of map (currently respawns on the bottom)
                 Debug.Log("Wasp Respawned, Invulnerability Start");
             }
@@ -62,19 +61,20 @@ public class ArachnidPlayerScript : MonoBehaviour
         }
 
         if (Input.GetMouseButton(0) && isRespawning == false) //Cannot add force while player is respawning
-            {
-                player.AddForce(Vector2.up * force * Time.deltaTime, ForceMode2D.Force); //ForceMode2D.Impulse
-                                                                                         //max upward velocity
-                if (player.velocity.y > velocityLimit) // clamp upward speed
-                    player.velocity = new Vector2(player.velocity.x, velocityLimit);
-            }
+        {
+            player.AddForce(Vector2.up * force * Time.deltaTime, ForceMode2D.Force); //ForceMode2D.Impulse
+                                                                                     //max upward velocity
+            if (player.velocity.y > velocityLimit) // clamp upward speed
+                player.velocity = new Vector2(player.velocity.x, velocityLimit);
+        }
     }
 
+    //Collision with Obstacles and Boundaries
     private void OnCollisionEnter2D(Collision2D collision)
     {
         //Lose a life on collision. End of game logic is handled by the ArachnidGameManager
         //If invulnerable, wasp ignores the Obstacle collision
-        if (collision.gameObject.CompareTag("Obstacle") && isInvulnerable == false)
+        if (collision.gameObject.CompareTag("Obstacle") && isInvulnerable == false && isRespawning == false)
         {
             Debug.Log("Obstacle Collision");
             arachnidGame.loseLife();
@@ -82,40 +82,44 @@ public class ArachnidPlayerScript : MonoBehaviour
 
             if (arachnidGame.lives > 0) //If there are any lives remaining, make wasp invisible and set it to respawning
             {
-                arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = false;
-                player.velocity = new Vector2(player.velocity.x, 0); //Remove vertical velocity
-                isRespawning = true;
-                Debug.Log("Respawning Start");
+                startRespawn();
             }
-
-            //gameManager.GetComponent<ArachnidGameManager>().loseLife();
-            //gameManager.GetComponent<ArachnidGameManager>().GameOver();
-            //gameManager.GetComponent<ArachnidGameManager>().isGameActive = false;
-            //isGameActive = false;
 
         }
 
         //Lose a life on collision with Boundary, unless that option is set to false
         //If invulnerable, wasp ignores the Boundary collision
-        else if (collision.gameObject.CompareTag("Boundary") && isInvulnerable == false)
+        else if (collision.gameObject.CompareTag("Boundary") && isInvulnerable == false && isRespawning == false)
         {
-            Debug.Log("Obstacle Collision");
+            Debug.Log("Boundary Collision");
             arachnidGame.loseLife();
             Debug.Log("Lives Left: " + arachnidGame.lives);
 
             if (arachnidGame.lives > 0) //If there are any lives remaining, make wasp invisible and set it to respawning
             {
-                arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = false;
-                player.velocity = new Vector2(player.velocity.x, 0); //Remove vertical velocity
-                isRespawning = true;
-                Debug.Log("Respawning Start");
+                startRespawn();
             }
         }
 
+
+    }
+
+    //Collision with cocoons (pickup objects)
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
         //Gain points on collision & mark the pickup 
-        else if (collision.gameObject.CompareTag("Pickup"))
+        if (collision.gameObject.CompareTag("Pickup") && isRespawning == false)
         {
+            Debug.Log("Pickup Collision");
             arachnidGame.scorePickup(collision.gameObject);
         }
+    }
+
+    private void startRespawn()
+    {
+        arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = false;
+        player.velocity = new Vector2(player.velocity.x, 0); //Remove vertical velocity
+        isRespawning = true;
+        Debug.Log("Respawning Start");
     }
 }

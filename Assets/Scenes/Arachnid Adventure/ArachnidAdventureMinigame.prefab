@@ -932,6 +932,8 @@ MonoBehaviour:
   webTemplates:
   - {fileID: 1497816346232603265, guid: 4fcf1da57ce392f4a898c9684b25695c, type: 3}
   - {fileID: 1497816346232603265, guid: 1472bc0c44e5813499b7b0e3d623470a, type: 3}
+  - {fileID: 1497816346232603265, guid: 9bf497f32eeaeec44b23992e253821d2, type: 3}
+  - {fileID: 1497816346232603265, guid: 40ff6c3c9a37b4948891c99684369d04, type: 3}
   offset: 20
 --- !u!1 &988659841738579538
 GameObject:
