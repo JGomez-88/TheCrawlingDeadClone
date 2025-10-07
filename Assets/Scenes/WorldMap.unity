@@ -50545,7 +50545,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1059187596385274016, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1079788080864737426, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: traitPrice

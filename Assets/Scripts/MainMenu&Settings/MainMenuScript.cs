@@ -9,6 +9,8 @@ public class MainMenuScript : MonoBehaviour
     public GameObject credits;
     public GameObject openCreditsButton;
     public GameObject closeCreditsButton;
+    public GameObject popUp;
+    public GameObject popUpD;
     public Button continueButton;
 
 
@@ -103,5 +105,36 @@ public class MainMenuScript : MonoBehaviour
         openCreditsButton.SetActive(true);
         closeCreditsButton.SetActive(false);
     }
-    
+
+    public void SetPopup()
+    {
+        popUp.SetActive(true);
+    }
+
+    public void ClosePopup()
+    {
+        popUp.SetActive(false);
+    }
+
+    public void SetDataPopup()
+    {
+        popUpD.SetActive(true);
+    }
+
+    public void CloseDataPopup()
+    {
+        popUpD.SetActive(false);
+    }
+
+    public void DeleteSave() 
+    {
+        SerializationManager.DeleteSave(Application.persistentDataPath + "/saves/cSave.save");
+        continueButton.interactable = false;
+    }
+
+    public void ResetLeaderboard()
+    {
+        PlayerPrefs.DeleteAll();
+    }
+
 }
