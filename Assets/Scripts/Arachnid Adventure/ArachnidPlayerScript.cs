@@ -16,6 +16,10 @@ public class ArachnidPlayerScript : MonoBehaviour
     private float respawnTimer;
     public float respawnDelay;
     public float invulnerabilityDelay;
+
+    //Stores player traits
+    public Dictionary<string, bool> traits = new Dictionary<string, bool>();
+
     void Start()
     {
         arachnidGame = gameManager.GetComponent<ArachnidGameManager>();
@@ -89,7 +93,7 @@ public class ArachnidPlayerScript : MonoBehaviour
 
         //Lose a life on collision with Boundary, unless that option is set to false
         //If invulnerable, wasp ignores the Boundary collision
-        else if (collision.gameObject.CompareTag("Boundary") && isInvulnerable == false && isRespawning == false)
+        else if (collision.gameObject.CompareTag("Boundary") && killOnBoundaryCollision && isInvulnerable == false && isRespawning == false )
         {
             Debug.Log("Boundary Collision");
             arachnidGame.loseLife();
@@ -100,8 +104,6 @@ public class ArachnidPlayerScript : MonoBehaviour
                 startRespawn();
             }
         }
-
-
     }
 
     //Collision with cocoons (pickup objects)
