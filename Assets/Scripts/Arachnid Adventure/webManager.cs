@@ -5,6 +5,7 @@ using UnityEngine;
 public class webManager : MonoBehaviour
 {
     public float speed;
+    public Animator animator;
     void Start()
     {
         
@@ -14,9 +15,15 @@ public class webManager : MonoBehaviour
     {
         transform.position += (Vector3.left * speed) * Time.deltaTime;
 
-        if (transform.position.x <= -40) {
+        if (transform.position.x <= -40)
+        {
             //Debug.Log("web destroyed");
             Destroy(gameObject);
         }
+    }
+    
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        animator.SetBool("isInfected", true);
     }
 }

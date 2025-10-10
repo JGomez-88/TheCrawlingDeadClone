@@ -16,6 +16,8 @@ public class ArachnidGameManager : MonoBehaviour
     public bool isGameActive = false;
     public bool devMode = false; //CHANGE TO FALSE
     public int lives;
+    public int pickups;
+    public int score = 0;
 
     [Header("UI Elements")]
     public GameObject startMenu;
@@ -24,6 +26,15 @@ public class ArachnidGameManager : MonoBehaviour
     public GameObject UI;
     public GameObject wasp;
     public GameObject spawner;
+    public GameObject backgroundScroller;
+    private Scroller scroller;
+    public TMP_Text scoreText;
+    public TMP_Text livesText;
+    public TMP_Text timerText;
+    public TMP_Text finalLivesText;
+    public TMP_Text finalTimeText;
+    public TMP_Text finalPickupsText;
+    public TMP_Text finalScoreText;
 
 
     [Header("Player Data")]
@@ -40,8 +51,13 @@ public class ArachnidGameManager : MonoBehaviour
     public void Start()
     {
         NewGame();
-        isGameActive = true;
+        //isGameActive = true;
         lives = 3;
+        pickups = 0;
+        livesText.text = lives.ToString();
+        scoreText.text = pickups.ToString();
+        timerText.text = timeRemaining.ToString();
+        scroller = backgroundScroller.GetComponent<Scroller>();
     }
     
     private void OnEnable()
@@ -81,9 +97,11 @@ public class ArachnidGameManager : MonoBehaviour
         if (isGameActive && timeRemaining > 0)
         {
             timeRemaining -= Time.deltaTime;
+            timerText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1");
         }
         else if (isGameActive && timeRemaining <= 0)
         {
+            timerText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1");
             GameOver();
         }
     }
@@ -94,9 +112,10 @@ public class ArachnidGameManager : MonoBehaviour
         startMenu.SetActive(false);
 
         // Turn on UI elements
-        //UI.SetActive(true);
+        UI.SetActive(true);
         wasp.SetActive(true);
         spawner.SetActive(true);
+        scroller.startScrolling();
 
         isGameActive = true;
     }
@@ -104,12 +123,13 @@ public class ArachnidGameManager : MonoBehaviour
     public void QuitButton()
     {
         Debug.Log("Quit Button Pressed");
-        GameManager.instance.genomePoints += 6000; //(int) score;
+        if (score == 0)
+            GameManager.instance.genomePoints += GameManager.instance.popupGPAward; //(int) score;
 
         //GameManager.instance.genomePoints += 15000; //GameManager.instance.popupGPAward;
 
         // Reset UI to a starting state
-        //UI.SetActive(false);
+        UI.SetActive(false);
         startMenu.SetActive(true);
         endMenu.SetActive(false);
         miniGame.SetActive(false);
@@ -117,6 +137,9 @@ public class ArachnidGameManager : MonoBehaviour
         isGameActive = false;
         Debug.Log("isGameActive:");
         Debug.Log(isGameActive);
+        score = 0;
+
+        scroller.stopScrolling();
 
         // Allow the player to interact with the main game
         GlobalTimer.Instance.isPaused = false;
@@ -142,6 +165,7 @@ public class ArachnidGameManager : MonoBehaviour
     public void loseLife()
     {
         lives--;
+        livesText.text = lives.ToString();
         if (lives == 0)
             GameOver();
     }
@@ -150,21 +174,35 @@ public class ArachnidGameManager : MonoBehaviour
     public void scorePickup(GameObject pickup)
     {
         //Add points for the pickup
+        pickups += 1;
+        scoreText.text = pickups.ToString();
         //Change the pickup's state/image to mark it as marked and prevent it from being picked up again
-        Debug.Log("Cocoon Marked!");
+        //Debug.Log("Cocoon Marked!");
     }
 
     // Closes down the minigame
     public void GameOver()
     {
-        Debug.Log("Game Over");
+        //Debug.Log("Game Over");
         isGameActive = false;
-        timeRemaining = 0;
 
         // Set UI to inactive
         wasp.SetActive(false);
+        UI.SetActive(false);
         spawner.SetActive(false);
         endMenu.SetActive(true);
+        //scroller.stopScrolling();
+
+        finalLivesText.text = lives.ToString();
+        finalPickupsText.text = pickups.ToString();
+        finalTimeText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1") + " seconds";
+        CalculateScore();
+
+        //reset lives, timer, and score
+        lives = 3;
+        pickups = 0;
+        livesText.text = lives.ToString();
+        scoreText.text = pickups.ToString();
 
         /*
         timeRemaining = 10.0f;
@@ -172,6 +210,30 @@ public class ArachnidGameManager : MonoBehaviour
             timeRemaining -= Time.deltaTime;
         }
         */
+    }
+
+    private void CalculateScore()
+    {
+        float timeScore = 4000 * (30 - timeRemaining / 30);
+        int lifeScore = lives * 50;
+        int pickupScore = pickups * 100;
+        /*
+        if (player.traits["Tera1"])
+        {
+            pickupScore = (pickupScore * 100) * 2;
+        }
+        */
+        // CHECK IF MAP IS COMPLETED; YES == BONUS POINTS
+
+        score = Mathf.RoundToInt(lifeScore + pickupScore + timeScore);
+        
+        int genomePointsEarned = score / 20;
+        GameManager.instance.genomePoints += genomePointsEarned;
+        finalScoreText.text = genomePointsEarned.ToString();
+
+        FindObjectOfType<HighScoreManager>().NewScoreHandler("Arachnid Adventure", genomePointsEarned);
+        if (genomePointsEarned >= 6000)
+            AchievementManager.Instance.UnlockAchievementByName("High Speed");
     }
 }
 

@@ -7,11 +7,22 @@ public class Scroller : MonoBehaviour
 {
     [SerializeField] private RawImage img;
     [SerializeField] private float x,y;
-
+    public bool isScrolling = false;
 
     // Update is called once per frame
     void Update()
     {
-        img.uvRect = new Rect(img.uvRect.position + new Vector2(x, y) * Time.deltaTime, img.uvRect.size);
+        if (isScrolling)
+            img.uvRect = new Rect(img.uvRect.position + new Vector2(x, y) * Time.deltaTime, img.uvRect.size);
+    }
+
+    public void startScrolling()
+    {
+        isScrolling = true;
+    }
+
+    public void stopScrolling()
+    {
+        isScrolling = false;
     }
 }
