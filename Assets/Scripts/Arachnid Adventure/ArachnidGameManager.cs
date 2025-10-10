@@ -13,6 +13,7 @@ public class ArachnidGameManager : MonoBehaviour
     public static ArachnidGameManager instance;
     public GameObject miniGame;
     public Variant variant;
+    public ArachnidPlayerScript player;
     public bool isGameActive = false;
     public bool devMode = false; //CHANGE TO FALSE
     public int lives;
@@ -35,6 +36,28 @@ public class ArachnidGameManager : MonoBehaviour
     public TMP_Text finalTimeText;
     public TMP_Text finalPickupsText;
     public TMP_Text finalScoreText;
+
+    [SerializeField] private TMP_Text introText;
+
+
+    [Header("Traits")]
+    [SerializeField]
+    private GameObject teratocytesTrait;
+    [SerializeField]
+    private Sprite teratocytesActive;
+    [SerializeField]
+    private Sprite teratocytesInactive;
+    [SerializeField]
+    private TMP_Text teratocytesText;
+
+    [SerializeField]
+    private GameObject extPupationTrait;
+    [SerializeField]
+    private Sprite extPupationActive;
+    [SerializeField]
+    private Sprite extPupationInactive;
+    [SerializeField]
+    private TMP_Text extPupationText;
 
 
     [Header("Player Data")]
@@ -63,6 +86,7 @@ public class ArachnidGameManager : MonoBehaviour
     private void OnEnable()
     {
         variant = MiniGameHandler.instance.variant;
+        IntroTextHandler();
     }
     
     public void NewGame()
@@ -106,6 +130,34 @@ public class ArachnidGameManager : MonoBehaviour
         }
     }
 
+    private void DifficultyHandler()
+    {
+        GameDifficulty difficulty = GlobalSettings.difficulty;
+
+        switch (difficulty)
+        {
+            case GameDifficulty.Easy:
+
+                SetLives(3);
+                break;
+
+            case GameDifficulty.Normal:
+
+                SetLives(2);
+                break;
+
+            case GameDifficulty.Hard:
+
+                SetLives(1);
+                break;
+        }
+        if (player.traits["ExternalP"])
+        {
+            lives += 1;
+            Debug.Log("Trait: ExternalP: +1 life applied");
+        }
+    }
+
     public void StartButton()
     {
         // Close down start menu
@@ -116,6 +168,8 @@ public class ArachnidGameManager : MonoBehaviour
         wasp.SetActive(true);
         spawner.SetActive(true);
         scroller.startScrolling();
+
+        DifficultyHandler();
 
         isGameActive = true;
     }
@@ -212,6 +266,40 @@ public class ArachnidGameManager : MonoBehaviour
         */
     }
 
+    private void IntroTextHandler()
+    {
+        SpriteRenderer teratocytes = teratocytesTrait.GetComponent<SpriteRenderer>();
+        SpriteRenderer externalSprite = extPupationTrait.GetComponent<SpriteRenderer>();
+
+        string variantName = "Your wasp";
+        if (variant != null)
+            variantName = variant.title;
+
+        string intro = $"<b>" + variantName + "</b> has found itself " +
+            $"in arachnid territory. Your job is to control the wasp to avoid webs and jumping " +
+            $"spiders to escape, while also passing through larvae along the way to deposit eggs.";
+
+        if (player.traits["ExternalP"])
+        {
+            externalSprite.sprite = extPupationActive;
+        }
+        else
+        {
+            externalSprite.sprite = extPupationInactive;
+        }
+
+        if (player.traits["Tera1"])
+        {
+            teratocytes.sprite = teratocytesActive;
+        }
+        else
+        {
+            teratocytes.sprite = teratocytesInactive;
+        }
+
+        introText.text = intro;
+    }
+
     private void CalculateScore()
     {
         float timeScore = 4000 * (30 - timeRemaining / 30);
@@ -234,6 +322,11 @@ public class ArachnidGameManager : MonoBehaviour
         FindObjectOfType<HighScoreManager>().NewScoreHandler("Arachnid Adventure", genomePointsEarned);
         if (genomePointsEarned >= 6000)
             AchievementManager.Instance.UnlockAchievementByName("High Speed");
+    }
+
+    private void SetLives(int lives)
+    {
+        this.lives = lives;
     }
 }
 
