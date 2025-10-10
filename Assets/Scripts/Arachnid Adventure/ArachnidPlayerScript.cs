@@ -73,6 +73,14 @@ public class ArachnidPlayerScript : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        isRespawning = false;
+        isInvulnerable = false;
+        respawnTimer = 0f;
+        arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = true; //guarantee that the wasp is visible
+    }
+
     //Collision with Obstacles and Boundaries
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -93,7 +101,7 @@ public class ArachnidPlayerScript : MonoBehaviour
 
         //Lose a life on collision with Boundary, unless that option is set to false
         //If invulnerable, wasp ignores the Boundary collision
-        else if (collision.gameObject.CompareTag("Boundary") && killOnBoundaryCollision && isInvulnerable == false && isRespawning == false )
+        else if (collision.gameObject.CompareTag("Boundary") && killOnBoundaryCollision && isInvulnerable == false && isRespawning == false)
         {
             Debug.Log("Boundary Collision");
             arachnidGame.loseLife();
