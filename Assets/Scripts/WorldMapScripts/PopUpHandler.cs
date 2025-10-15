@@ -139,7 +139,7 @@ public class PopUpHandler : MonoBehaviour
         {
             spriteRender.sprite = virusInvadersAlertIcon;
         }
-        else if (currentMiniGame.name == "PestControl Minigame")
+        else if (currentMiniGame.name == "ArachnidAdventureMinigame")
         {
             spriteRender.sprite = pestControlAlertIcon;
         }

@@ -17,6 +17,9 @@ TagManager:
   - Invader
   - Big Defender
   - Ghost
+  - Obstacle
+  - Boundary
+  - Pickup
   layers:
   - Default
   - TransparentFX
