@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Popup : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    void OnEnable()
     {
         GameManager.instance.menuOverlay = true;
     }
