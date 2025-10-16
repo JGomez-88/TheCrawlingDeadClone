@@ -36,9 +36,10 @@ public class SecretKeycode : MonoBehaviour
     private static bool button1isPressed, button2isPressed, button3isPressed, button4isPressed;
     void Start()
     {
+        /*
         if (PlayerPrefs.GetInt("SecretCodeUsed", 0) == 1)
             asterick.gameObject.SetActive(true);
-
+        */
         resetButtons();
     }
     /*

@@ -19,7 +19,7 @@ public class TraitHover : MonoBehaviour
     private PlayerControls controls;
     private Coroutine tooltipHoldCoroutine;
     private bool isTouchHeld = false;
-    private float holdDuration = 0.5f;
+    private float holdDuration = 0.05f;
 
     private void Awake()
     {
