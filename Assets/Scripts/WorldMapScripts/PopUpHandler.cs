@@ -13,6 +13,7 @@ public class PopUpHandler : MonoBehaviour
     private float timer;
     private int timerDuration = 25;
     private bool canFlash = true;
+    private PlayerControls controls;
     public GameObject wdl;
     BoxCollider2D box;
 
@@ -36,12 +37,49 @@ public class PopUpHandler : MonoBehaviour
     private Sprite virusInvadersAlertIcon;
     private AudioManager audioManager;
 
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+
+        // Hook up the input actions
+        controls.UI.TouchPress.performed += _ => StartTouchHold();
+    }
+
+    private void StartTouchHold()
+    {
+        if (IsTouchOverThisUI() == false)
+        {
+            return;
+        }
+
+        MiniGameHandler.instance.tv.SetActive(true);
+
+        this.gameObject.SetActive(false);
+        MiniGameHandler.instance.currentMiniGame = currentMiniGame;
+        MiniGameHandler.instance.variant = variant;
+        GlobalTimer.Instance.isPaused = true;
+        MiniGameHandler.instance.DisableMainGameInteractables();
+    }
+
+    private bool IsTouchOverThisUI()
+    {
+
+        Vector2 pos = controls.UI.TouchPos.ReadValue<Vector2>();  //Touchscreen.current.primaryTouch.position.ReadValue();
+
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            GetComponent<RectTransform>(),
+            pos,
+            Camera.main
+        );
+    }
+
     public void OnMouseDown()
     {
         
     }
 
-    public void OnMouseOver()
+    public void OnMouseOverd()
     {
         if (Input.GetMouseButtonDown(0))
         {
@@ -79,6 +117,7 @@ public class PopUpHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        controls.UI.Enable();
         audioManager = FindObjectOfType<AudioManager>();
         PlayPopUpSound();
         timer = timerDuration;
@@ -92,6 +131,7 @@ public class PopUpHandler : MonoBehaviour
 
     private void OnDisable()
     {
+        controls.UI.Disable();
         variant.miniGamePopupTimer = variant.miniGameCountDownDuration;
         StopCoroutine("FlashIcon");
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public enum TraitStatus
 {
@@ -38,7 +39,7 @@ public class Trait : MonoBehaviour
         }
         updateSprite();
     }
-    
+
     // Update the sprite based on the current status
     public void updateSprite()
     {

@@ -77,8 +77,49 @@ public class Region : MonoBehaviour
     private Coroutine outlineCoroutine;
     private Coroutine tooltipCoroutine;
     private float tooltipDelay = 0.2f;
+    private PlayerControls controls;
+    public RectTransform regionRect;
 
     public float transitionDuration = 10f; // Duration for global transitionz
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+
+        // Hook up the input actions
+        controls.UI.TouchPress.performed += _ => StartTouchHold();
+    }
+
+    private void StartTouchHold()
+    {
+        if (IsTouchOverThisUI() == false)
+        {
+            return;
+        }
+        OnMouseDownd();
+    }
+
+    private void OnEnable()
+    {
+        controls.UI.Enable();
+    }
+
+    public void OnDisable()
+    {
+        controls.UI.Disable();
+    }
+
+    private bool IsTouchOverThisUI()
+    {
+
+        Vector2 pos = controls.UI.TouchPos.ReadValue<Vector2>();  //Touchscreen.current.primaryTouch.position.ReadValue();
+
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            regionRect,
+            pos,
+            Camera.main
+        );
+    }
 
     private void Start()
     {
@@ -489,7 +530,7 @@ public class Region : MonoBehaviour
     }
 
 
-    private void OnMouseDown()
+    private void OnMouseDownd()
     {
     	if (GameManager.instance.menuOverlay) return;
     

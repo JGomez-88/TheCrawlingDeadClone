@@ -408,6 +408,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "TouchPos",
+                    "type": "Value",
+                    "id": "727a39f8-3492-49c0-9243-f08398f5a68d",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "Submit",
                     "type": "Button",
                     "id": "407e6cfc-d9b1-4be3-bb32-6223c94eb427",
@@ -449,6 +458,17 @@
                     "name": "",
                     "id": "b1970087-decf-48ce-942a-e262837e9ea4",
                     "path": "<Touchscreen>/Press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchPress",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f1ae870b-e2c4-4c4d-ac31-83408d5744b7",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -552,6 +572,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1714fc43-7fe5-4aec-a608-9266661eb31b",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchPos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d626d515-0414-4557-af5a-b0fa34ad2975",
+                    "path": "<Touchscreen>/primaryTouch/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchPos",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

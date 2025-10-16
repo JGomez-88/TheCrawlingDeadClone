@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using System;
+using Unity.VisualScripting;
 
 public enum ButtonStatus
 {
@@ -9,6 +11,8 @@ public enum ButtonStatus
     Active,
     Pressed
 }
+
+
 
 public class CreateVariantButton : MonoBehaviour
 {
@@ -26,9 +30,51 @@ public class CreateVariantButton : MonoBehaviour
     public TextMeshProUGUI warning;
     public LabManager lab;
     private bool coroutineComplete;
+    private PlayerControls controls;
     [SerializeField] private WaspCosmetics waspCosmetics;
     [SerializeField] private GameObject tutorialOn;
     [SerializeField] private GameObject continueTutorial;
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+
+        // Hook up the input actions
+        controls.UI.TouchPress.performed += _ => StartTouchHold();
+    }
+
+    private void StartTouchHold()
+    {
+        if (IsTouchOverThisUI() == false)
+        {
+            return;
+        }
+        OnMouseDownd();
+        OnMouseUpd();
+    }
+
+    private void OnEnable()
+    {
+        controls.UI.Enable();
+    }
+
+    public void OnDisable()
+    {
+        controls.UI.Disable();
+    }
+
+    private bool IsTouchOverThisUI()
+    {
+
+        Vector2 pos = controls.UI.TouchPos.ReadValue<Vector2>();  //Touchscreen.current.primaryTouch.position.ReadValue();
+
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            GetComponent<RectTransform>(),
+            pos,
+            Camera.main
+        );
+    }
+
 
     // Start is called before the first frame update
     void Start()
@@ -69,7 +115,7 @@ public class CreateVariantButton : MonoBehaviour
         }
     }
     // Begin click, cosmetic changes only
-    private void OnMouseDown()
+    private void OnMouseDownd()
     {
         if(status == ButtonStatus.Active)
         {
@@ -82,7 +128,7 @@ public class CreateVariantButton : MonoBehaviour
         }
     }
     // Release click, functional changes
-    private void OnMouseUp()
+    private void OnMouseUpd()
     {
         if (status == ButtonStatus.Pressed)
         {

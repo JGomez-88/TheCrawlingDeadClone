@@ -1,10 +1,13 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class TraitHover : MonoBehaviour
+public class TraitHover : MonoBehaviour 
+
 {
     public GameObject tooltipBox;
     public string traitName;
@@ -34,24 +37,24 @@ public class TraitHover : MonoBehaviour
         parentTrait = GetComponentInParent<Trait>();
     }
 
-    private void OnDisable()
+    public void OnDisable()
     {
         controls.UI.Disable();
     }
 
     // Mouse hover
-    private void OnMouseEnter()
+    public void OnMouseEnter()
     {
         ShowTooltip();
     }
 
-    private void OnMouseExit()
+    public void OnMouseExit()
     {
         HideTooltip();
     }
 
     // Mouse click
-    private void OnMouseDown()
+    public void OnMouseDownd()
     {
         int res = parentTrait.purchaseTrait();
         if (res == 1)
@@ -148,10 +151,12 @@ public class TraitHover : MonoBehaviour
 
     private IEnumerator HoldToShowTooltip()
     {
+        
         yield return new WaitForSeconds(holdDuration);
 
-        if (!IsTouchOverThisUI()) yield break;
 
+        if (!IsTouchOverThisUI()) yield break;
+        OnMouseDownd();
         isTouchHeld = true;
         ShowTooltip();
     }
@@ -159,9 +164,9 @@ public class TraitHover : MonoBehaviour
     // Check if the touch is still over this UI element
     private bool IsTouchOverThisUI()
     {
-        if (Touchscreen.current == null) return false;
+       // if (Touchscreen.current == null) return false;
 
-        Vector2 pos = Touchscreen.current.primaryTouch.position.ReadValue();
+        Vector2 pos = controls.UI.TouchPos.ReadValue<Vector2>();  //Touchscreen.current.primaryTouch.position.ReadValue();
 
         return RectTransformUtility.RectangleContainsScreenPoint(
             GetComponent<RectTransform>(),
