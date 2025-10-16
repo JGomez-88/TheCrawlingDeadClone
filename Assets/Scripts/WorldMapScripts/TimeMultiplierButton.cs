@@ -24,8 +24,8 @@ public class TimeMultiplierButton : MonoBehaviour
     void Start()
     {
         audioManager = FindObjectOfType<AudioManager>();
-        //button = GetComponent<Button>();
-        //button.onClick.AddListener(ChangeMult);
+        button = GetComponent<Button>();
+        button.onClick.AddListener(ChangeMult);
 
         LoadKeybind();
     }
@@ -36,7 +36,7 @@ public class TimeMultiplierButton : MonoBehaviour
         audioManager.PlayChangeSpeedSound();
     }
 
-    void ChangeMult()
+    public void ChangeMult()
     {
         GlobalTimer.Instance.mult = mult;
 
@@ -52,6 +52,8 @@ public class TimeMultiplierButton : MonoBehaviour
         if (mult == 1f) highlight1x.gameObject.SetActive(true);
         else if (mult == 3f) highlight2x.gameObject.SetActive(true);
         else if (mult == 6f) highlight3x.gameObject.SetActive(true);
+        Debug.Log("Button pressed");
+
     }
 
     private void Update()

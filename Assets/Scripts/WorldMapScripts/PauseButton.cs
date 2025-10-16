@@ -54,7 +54,7 @@ public class PauseButton : MonoBehaviour
         }
     }
 
-    void ToggleTimer()
+    public void ToggleTimer()
     {
         GlobalTimer.Instance.ToggleTime();
     }
