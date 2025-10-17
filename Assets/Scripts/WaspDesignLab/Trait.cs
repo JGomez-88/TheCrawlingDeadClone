@@ -11,6 +11,14 @@ public enum TraitStatus
     Purchased
 }
 
+public enum TraitPurchaseStatus
+{
+    Fail,
+    Success,
+    Refund,
+    CantSell
+}
+
 public class Trait : MonoBehaviour
 {
     public TraitStatus status; // Locked, available, purchased
@@ -62,8 +70,8 @@ public class Trait : MonoBehaviour
         }
     }
     
-    // Purchases trait if player has enough gp and its available. Returns: 0- Purchase failed, 1- Purchase success, 2- Refund, 3- Can't sell
-    public int purchaseTrait()
+    // Purchases trait if player has enough gp and its available.
+    public TraitPurchaseStatus purchaseTrait()
     {
         // Available and can afford
         if (status == TraitStatus.Available && GameManager.instance.genomePoints >= price)
@@ -92,13 +100,13 @@ public class Trait : MonoBehaviour
                 bodyPart.SetActive(false); // Deactivate all body parts in this list
             }
 
-            return 1; // Purchased
+            return TraitPurchaseStatus.Success;
         }
         else if (status == TraitStatus.Available) // Available but can't afford
         {
             Debug.Log($"[purchaseFailed] {name} status is {status}. {GameManager.instance.genomePoints}");
             FindObjectOfType<AudioManager>().PlayCantAffordSound();
-            return 0; // Can't afford
+            return TraitPurchaseStatus.Fail; // Can't afford
         }
         else if (status == TraitStatus.Purchased) // Already bought, initiate refund
         {
@@ -127,11 +135,11 @@ public class Trait : MonoBehaviour
 
                 // Add special cases here TODO
 
-                return 2; // Refunded
+                return TraitPurchaseStatus.Refund;
             }
-            return 3; // Can't sell
+            return TraitPurchaseStatus.CantSell;
         }
-        return 0;// Trait is locked
+        return TraitPurchaseStatus.Fail; // Trait is locked
     }
     // Refunds the trait and resets associated traits accordingly
     private void refundTrait()

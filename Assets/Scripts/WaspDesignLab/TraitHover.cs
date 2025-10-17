@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class TraitHover : MonoBehaviour 
-
 {
     public GameObject tooltipBox;
     public string traitName;
@@ -18,16 +17,13 @@ public class TraitHover : MonoBehaviour
 
     private PlayerControls controls;
     private Coroutine tooltipHoldCoroutine;
-    private bool isTouchHeld = false;
-    private float holdDuration = 0.05f;
-
+    
     private void Awake()
     {
         controls = new PlayerControls();
 
         // Hook up the input actions
-        controls.UI.TouchPress.performed += _ => StartTouchHold();
-        controls.UI.TouchPress.canceled += _ => CancelTouchHold();
+        controls.UI.TouchPress.performed += _ => Pressed();
     }
 
     private void OnEnable()
@@ -40,41 +36,6 @@ public class TraitHover : MonoBehaviour
     public void OnDisable()
     {
         controls.UI.Disable();
-    }
-
-    // Mouse hover
-    public void OnMouseEnter()
-    {
-        ShowTooltip();
-    }
-
-    public void OnMouseExit()
-    {
-        HideTooltip();
-    }
-
-    // Mouse click
-    public void OnMouseDownd()
-    {
-        int res = parentTrait.purchaseTrait();
-        if (res == 1)
-        {
-            bars.SetFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
-        }
-        else if (res == 2)
-        {
-            bars.SubtractFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
-        }
-        else if (res == 3)
-        {
-            foreach (Trait trait in parentTrait.unlocks)
-            {
-                if (trait.status == TraitStatus.Purchased)
-                {
-                    StartCoroutine(BlinkRoutine(trait.outline));
-                }
-            }
-        }
     }
 
     // Tooltip logic reused for both mouse and touch
@@ -125,41 +86,44 @@ public class TraitHover : MonoBehaviour
         obj.SetActive(false);
     }
 
-    // Touch press/hold handlers
-    private void StartTouchHold()
+    // Touch press handler
+    private void Pressed()
     {
-        if (tooltipHoldCoroutine != null)
-            StopCoroutine(tooltipHoldCoroutine);
-
-        tooltipHoldCoroutine = StartCoroutine(HoldToShowTooltip());
-    }
-
-    private void CancelTouchHold()
-    {
-        if (tooltipHoldCoroutine != null)
+    	if (!IsTouchOverThisUI()) 
+    	{
+    	    HideTooltip();
+    	    return;
+    	}
+    	
+    	switch (parentTrait.purchaseTrait())
         {
-            StopCoroutine(tooltipHoldCoroutine);
-            tooltipHoldCoroutine = null;
-        }
-
-        if (isTouchHeld)
-        {
-            HideTooltip();
-            isTouchHeld = false;
+            case TraitPurchaseStatus.Fail:
+                ShowTooltip();
+            	break;
+            	
+            case TraitPurchaseStatus.Success:
+                ShowTooltip();
+                bars.SetFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
+                break;
+                
+            case TraitPurchaseStatus.Refund:
+                HideTooltip();
+                bars.SubtractFillValues(parentTrait.aphidEff, parentTrait.caterpillarEff, parentTrait.beetleEff);
+                break;
+                
+            case TraitPurchaseStatus.CantSell:
+                ShowTooltip();
+                foreach (Trait trait in parentTrait.unlocks)
+                {
+                    if (trait.status == TraitStatus.Purchased)
+                    {
+                        StartCoroutine(BlinkRoutine(trait.outline));
+                    }
+                }
+                break;
         }
     }
 
-    private IEnumerator HoldToShowTooltip()
-    {
-        
-        yield return new WaitForSeconds(holdDuration);
-
-
-        if (!IsTouchOverThisUI()) yield break;
-        OnMouseDownd();
-        isTouchHeld = true;
-        ShowTooltip();
-    }
 
     // Check if the touch is still over this UI element
     private bool IsTouchOverThisUI()
@@ -175,5 +139,3 @@ public class TraitHover : MonoBehaviour
         );
     }
 }
-
-
