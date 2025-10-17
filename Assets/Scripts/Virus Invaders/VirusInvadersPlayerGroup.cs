@@ -127,32 +127,10 @@ public class VirusInvadersPlayerGroup : MonoBehaviour
     private void IdleHandler()
     {
         timeToSwitchCoolDownTimer -= Time.deltaTime;
-
-
-        if (Input.GetKeyDown(KeyCode.Space) && timeToSwitchCoolDownTimer <= 0)
-        {
-            VirusInvadersPlayer tradeInvader = selectedInvader;
-
-            while (tradeInvader == selectedInvader)
-                tradeInvader = invaders[Random.Range(0, invaders.Count - 1)];
-
-            sfx.Play();
-
-            //Saving positions of encirlced invader to avoid old pos switching
-            selectedInvader.tradePos = tradeInvader.pos;
-            selectedInvader.state = VirusInvadersPlayer.State.MoveToCircleFormation;
-            selectedInvader = tradeInvader;
-            selectedInvader.state = VirusInvadersPlayer.State.MoveToCenter;
-
-            timeToSwitchCoolDownTimer = timeToSwitchCoolDownDuration;
-            
-        }
     }
 
     public void idleHandlerButt()
     {
-        timeToSwitchCoolDownTimer -= Time.deltaTime;
-
 
         if (state == State.Idle && timeToSwitchCoolDownTimer <= 0)
         {

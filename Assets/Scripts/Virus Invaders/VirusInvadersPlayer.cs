@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.InputSystem;
 
 public class VirusInvadersPlayer : MonoBehaviour
 {
@@ -10,8 +10,6 @@ public class VirusInvadersPlayer : MonoBehaviour
     private VirusInvadersPlayerGroup pg;
 
     private bool madePosition = false;
-
-    private Vector3 mousePos;
 
     private Vector2 moveDir;
 
@@ -65,10 +63,19 @@ public class VirusInvadersPlayer : MonoBehaviour
         Die
     }
     public State state;
+    
+    private PlayerControls playerInput;
 
-
+    void Awake()
+    {
+        playerInput = new PlayerControls();
+    }
+    
+    
     void OnEnable()
     {
+        playerInput.Enable();
+        
         idle = true;
         shoot = die = false;
         GenerateAimAssistDots();
@@ -140,7 +147,6 @@ public class VirusInvadersPlayer : MonoBehaviour
 
     private void PlayerControlledHandler()
     {
-        mousePos = VirusInvadersGameManager.instance.cam.ScreenToWorldPoint(Input.mousePosition);
         mDir = moveDir;
         AimAssistHandler(mDir * 10);
 
@@ -154,43 +160,6 @@ public class VirusInvadersPlayer : MonoBehaviour
             ammo = 0;
         }
     }
-
-    // Old MultiShot
-    private void MultiShot(Vector2 direction)
-    {
-        if (Input.GetKeyDown(KeyCode.Mouse1) && shootTimer <= 0 && ammo >= 5)
-        {
-            SetShootAnim();
-            float theta = Mathf.Atan2(mousePos.y, mousePos.x);
-            float spreadRadians = Mathf.PI * spread / 180.0f;
-
-            for (int i = 0; i < 5; i++)
-            {
-                float val = Random.Range(theta - spreadRadians, theta + spreadRadians);
-                GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
-                project.GetComponent<Rigidbody2D>().velocity = new Vector2(Mathf.Cos(val) * projectileSpeed, Mathf.Sin(val) * projectileSpeed);
-                shootTimer = shootCoolDown;
-                sfx.Play();
-
-            }
-            ammo -= 5;
-        }
-    }
-
-    // Old SingleShot
-    private void SingleShot(Vector2 direction)
-    {
-        if (Input.GetKeyDown(KeyCode.Mouse0) && shootTimer <= 0 && ammo > 0)
-        {
-            SetShootAnim();
-            GameObject project = Instantiate(projectile, transform.position, Quaternion.Euler(direction));
-            project.GetComponent<Rigidbody2D>().velocity = transform.up * projectileSpeed;
-            shootTimer = shootCoolDown;
-            ammo -= 1;
-            sfx.Play();
-        }
-    }
-
 
     // New touch controls
     public void multiShotButt(Vector2 direction)
