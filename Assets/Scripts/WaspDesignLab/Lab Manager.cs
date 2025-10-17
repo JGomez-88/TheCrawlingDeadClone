@@ -21,57 +21,13 @@ public class LabManager : MonoBehaviour
     public GameObject settingsCanvas;
     [SerializeField] private SettingsScript settings;
     private KeyCode savedKey;
-    [SerializeField] private InputHandler inputHandler;
     private bool gameWasAlreadyPaused = false;
 
     void Start()
     {
         webDesignLab.SetActive(false);
-        LoadKeybind();
     }
 
-    private void Update()
-    {
-        LoadKeybind();
-        if (Input.GetKeyDown(savedKey) && GameManager.instance.enableWDLKeyToggle && !MiniGameHandler.instance.miniGameOpen && !inputHandler.IsFocusedOnInput())
-        {
-            ToggleWaspDesignLab();
-            if (GameManager.instance.tutorialModeOn)
-            {
-                IntroAndTutorialHandler.instance.WDLTutorial();
-                GameManager.instance.DisableWDLKeyToggle();
-            }
-
-            else
-            {
-                GameManager.instance.EnableWDLKeyToggle();
-            }
-        }
-    }
-
-    void LoadKeybind()
-    {
-        if (PlayerPrefs.HasKey(keybindName))
-        {
-            int savedKeyInt = PlayerPrefs.GetInt(keybindName);
-
-            // Check if the saved integer is within valid KeyCode range (valid values range from 0 to 350, depending on the platform)
-            if (Enum.IsDefined(typeof(KeyCode), savedKeyInt))
-            {
-                savedKey = (KeyCode)savedKeyInt; // Cast the saved integer back to KeyCode enum
-            }
-            else
-            {
-                // If the saved key is invalid, fall back to the default key
-                Debug.LogWarning($"Invalid keybind in PlayerPrefs: {savedKeyInt}. Using default key.");
-                savedKey = defaultKey;
-            }
-        }
-        else
-        {
-            savedKey = defaultKey;
-        }
-    }
 
     public void ToggleWaspDesignLab()
     {

@@ -92,11 +92,34 @@ public class Region : MonoBehaviour
 
     private void StartTouchHold()
     {
+        if (GameManager.instance.menuOverlay) return;
+    
+        if (GameManager.instance.isEventTriggered) return;
+
         if (IsTouchOverThisUI() == false)
         {
+            if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
+            outlineCoroutine = StartCoroutine(HighlightOutline(false));
             return;
         }
-        OnMouseDownd();
+
+        regionImage.transform.SetSiblingIndex(regionImage.transform.parent.childCount - 1);
+
+        if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
+        outlineCoroutine = StartCoroutine(HighlightOutline(true));
+
+
+        regionInfoBox.gameObject.SetActive(true);
+        regionInfoBox.SelectRegion(this);
+
+        if (GameManager.instance.tutorialModeOn && IntroAndTutorialHandler.instance.CheckRegionReleaseWaspTutorialOn())
+        {
+            IntroAndTutorialHandler.instance.RegionInfoTutorial();
+            IntroAndTutorialHandler.instance.ReleaseWaspButtonActive();
+            IntroAndTutorialHandler.instance.ExitRegionInfoBoxInActive();
+            IntroAndTutorialHandler.instance.FollowVariantInfoBox();
+        }
+
     }
 
     private void OnEnable()
@@ -463,26 +486,6 @@ public class Region : MonoBehaviour
         return num;
     }
 
-    private void OnMouseOver()
-    {
-    	if (GameManager.instance.menuOverlay) return;
-    	
-        if (GameManager.instance.isEventTriggered) return;
-
-        if (!GameManager.instance.needsToReleaseVariant)
-        {
-            // Start tooltip delay
-            if (tooltipCoroutine == null)
-            {
-                tooltipCoroutine = StartCoroutine(ShowTooltipAfterDelay());
-            }
-        }
-
-        regionImage.transform.SetSiblingIndex(regionImage.transform.parent.childCount - 1);
-
-        if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
-        outlineCoroutine = StartCoroutine(HighlightOutline(true));
-    }
 
 
     private IEnumerator HighlightOutline(bool fadeIn)
@@ -513,38 +516,6 @@ public class Region : MonoBehaviour
         targetColor = Color.Lerp(Color.red, originalColor, 1 - ratio);
 
         regionImage.color = targetColor;
-    }
-
-    private void OnMouseExit()
-    {
-        tooltipBox.SetActive(false);
-
-        if (tooltipCoroutine != null)
-        {
-            StopCoroutine(tooltipCoroutine);
-            tooltipCoroutine = null;
-        }
-
-        if (outlineCoroutine != null) StopCoroutine(outlineCoroutine);
-        outlineCoroutine = StartCoroutine(HighlightOutline(false));
-    }
-
-
-    private void OnMouseDownd()
-    {
-    	if (GameManager.instance.menuOverlay) return;
-    
-        if (GameManager.instance.isEventTriggered) return;
-
-        regionInfoBox.gameObject.SetActive(true);
-        regionInfoBox.SelectRegion(this);
-        if (GameManager.instance.tutorialModeOn && IntroAndTutorialHandler.instance.CheckRegionReleaseWaspTutorialOn())
-        {
-            IntroAndTutorialHandler.instance.RegionInfoTutorial();
-            IntroAndTutorialHandler.instance.ReleaseWaspButtonActive();
-            IntroAndTutorialHandler.instance.ExitRegionInfoBoxInActive();
-            IntroAndTutorialHandler.instance.FollowVariantInfoBox();
-        }
     }
 
     private void UpdateInsectDisplay()

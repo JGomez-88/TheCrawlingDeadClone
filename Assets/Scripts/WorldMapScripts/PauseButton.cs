@@ -17,14 +17,11 @@ public class PauseButton : MonoBehaviour
     public KeyCode defaultKey;
 
     private KeyCode savedKey;
-    [SerializeField] private InputHandler inputHandler;
     void Start()
     {
         button = GetComponent<Button>();
         button.onClick.AddListener(ToggleTimer);
         variantManager = GameObject.Find("VariantManager").GetComponent<VariantManager>();
-
-        LoadKeybind();
 
         InvokeRepeating("Flicker", 0, 0.5f);
     }
@@ -57,38 +54,5 @@ public class PauseButton : MonoBehaviour
     public void ToggleTimer()
     {
         GlobalTimer.Instance.ToggleTime();
-    }
-
-    private void Update()
-    {
-        LoadKeybind();
-        if (Input.GetKeyDown(savedKey) && !MiniGameHandler.instance.miniGameOpen && !inputHandler.IsFocusedOnInput())
-        {
-            ToggleTimer();
-        }
-    }
-
-    void LoadKeybind()
-    {
-        if (PlayerPrefs.HasKey(keybindName))
-        {
-            int savedKeyInt = PlayerPrefs.GetInt(keybindName);
-
-            // Check if the saved integer is within valid KeyCode range (valid values range from 0 to 350, depending on the platform)
-            if (Enum.IsDefined(typeof(KeyCode), savedKeyInt))
-            {
-                savedKey = (KeyCode)savedKeyInt; // Cast the saved integer back to KeyCode enum
-            }
-            else
-            {
-                // If the saved key is invalid, fall back to the default key
-                Debug.LogWarning($"Invalid keybind in PlayerPrefs: {savedKeyInt}. Using default key.");
-                savedKey = defaultKey;
-            }
-        }
-        else
-        {
-            savedKey = defaultKey;
-        }
     }
 }
