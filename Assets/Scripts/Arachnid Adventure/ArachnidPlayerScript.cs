@@ -88,18 +88,20 @@ public class ArachnidPlayerScript : MonoBehaviour
                 Debug.Log("Wasp Invulnerability Ended");
             }
         }
-
-        if (isFlying == true && isRespawning == false) //Cannot add force while player is respawning
-        {
-            player.AddForce(Vector2.up * force * Time.deltaTime, ForceMode2D.Force); //ForceMode2D.Impulse
-            Debug.Log("Flying!");                                                                          //max upward velocity
-            if (player.velocity.y > velocityLimit) // clamp upward speed
-                player.velocity = new Vector2(player.velocity.x, velocityLimit);
-            Debug.Log(player.velocity);
-        }
     }
 
-    
+    void FixedUpdate()
+    {
+        if (isFlying && !isRespawning)
+        {
+            player.AddForce(Vector2.up * force, ForceMode2D.Force);
+
+            if (player.velocity.y > velocityLimit)
+                player.velocity = new Vector2(player.velocity.x, velocityLimit);
+
+            Debug.Log("Flying in FixedUpdate: " + player.velocity);
+        }
+    }
 
     //Collision with Obstacles and Boundaries
     private void OnCollisionEnter2D(Collision2D collision)
