@@ -79,6 +79,8 @@ public class Region : MonoBehaviour
     private float tooltipDelay = 0.2f;
     private PlayerControls controls;
     public RectTransform regionRect;
+    
+    private PolygonCollider2D myCollider;
 
     public float transitionDuration = 10f; // Duration for global transitionz
 
@@ -88,6 +90,8 @@ public class Region : MonoBehaviour
 
         // Hook up the input actions
         controls.UI.TouchPress.performed += _ => StartTouchHold();
+
+        myCollider = GetComponent<PolygonCollider2D>();
     }
 
     private void StartTouchHold()
@@ -134,14 +138,9 @@ public class Region : MonoBehaviour
 
     private bool IsTouchOverThisUI()
     {
-
         Vector2 pos = controls.UI.TouchPos.ReadValue<Vector2>();  //Touchscreen.current.primaryTouch.position.ReadValue();
 
-        return RectTransformUtility.RectangleContainsScreenPoint(
-            regionRect,
-            pos,
-            Camera.main
-        );
+        return myCollider.OverlapPoint(Camera.main.ScreenToWorldPoint(pos));
     }
 
     private void Start()
