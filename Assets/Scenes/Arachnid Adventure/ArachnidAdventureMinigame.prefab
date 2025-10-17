@@ -6725,7 +6725,7 @@ MonoBehaviour:
     currentOccupiedRegion: []
     title: 
     timeReleased: 0
-  player: {fileID: 0}
+  player: {fileID: 3562886893343976834}
   isGameActive: 0
   devMode: 1
   lives: 0
@@ -7730,8 +7730,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 4598423121714355724}
   gameManager: {fileID: 3197490279080166257}
-  force: 1000
-  velocityLimit: 50
+  force: 200
+  velocityLimit: 30
   killOnBoundaryCollision: 0
   respawnDelay: 1.5
   invulnerabilityDelay: 1.5

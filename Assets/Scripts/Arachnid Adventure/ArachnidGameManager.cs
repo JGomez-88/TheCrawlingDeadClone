@@ -165,6 +165,7 @@ public class ArachnidGameManager : MonoBehaviour
     {
         // Close down start menu
         startMenu.SetActive(false);
+        isGameActive = true;
 
         // Turn on UI elements
         UI.SetActive(true);
@@ -174,7 +175,6 @@ public class ArachnidGameManager : MonoBehaviour
 
         DifficultyHandler();
 
-        isGameActive = true;
     }
 
     public void QuitButton()
