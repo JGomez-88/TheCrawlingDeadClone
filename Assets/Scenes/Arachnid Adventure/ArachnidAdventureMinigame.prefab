@@ -6725,7 +6725,7 @@ MonoBehaviour:
     currentOccupiedRegion: []
     title: 
     timeReleased: 0
-  player: {fileID: 0}
+  player: {fileID: 3562886893343976834}
   isGameActive: 0
   devMode: 1
   lives: 0

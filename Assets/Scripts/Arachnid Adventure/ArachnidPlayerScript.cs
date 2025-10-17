@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ArachnidPlayerScript : MonoBehaviour
 {
@@ -16,10 +17,34 @@ public class ArachnidPlayerScript : MonoBehaviour
     private float respawnTimer;
     public float respawnDelay;
     public float invulnerabilityDelay;
+    private PlayerControls controls;
+    private bool isFlying;
 
     //Stores player traits
     public Dictionary<string, bool> traits = new Dictionary<string, bool>();
+    private void Awake()
+    {
+        controls = new PlayerControls();
+        controls.Gameplay.Fly.started += ctx => isFlying = true;
+        controls.Gameplay.Fly.canceled += ctx => isFlying = false;
 
+
+    }
+    void OnEnable()
+    {
+        controls.Gameplay.Enable();
+        Debug.Log(controls.Gameplay);
+
+        isRespawning = false;
+        isInvulnerable = false;
+        respawnTimer = 0f;
+        //arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = true; //guarantee that the wasp is visible
+    }
+
+    private void OnDisable()
+    {
+        controls.Gameplay.Disable();
+    }
     void Start()
     {
         arachnidGame = gameManager.GetComponent<ArachnidGameManager>();
@@ -64,22 +89,17 @@ public class ArachnidPlayerScript : MonoBehaviour
             }
         }
 
-        if (Input.GetMouseButton(0) && isRespawning == false) //Cannot add force while player is respawning
+        if (isFlying == true && isRespawning == false) //Cannot add force while player is respawning
         {
             player.AddForce(Vector2.up * force * Time.deltaTime, ForceMode2D.Force); //ForceMode2D.Impulse
-                                                                                     //max upward velocity
+            Debug.Log("Flying!");                                                                          //max upward velocity
             if (player.velocity.y > velocityLimit) // clamp upward speed
                 player.velocity = new Vector2(player.velocity.x, velocityLimit);
+            Debug.Log(player.velocity);
         }
     }
 
-    void OnEnable()
-    {
-        isRespawning = false;
-        isInvulnerable = false;
-        respawnTimer = 0f;
-        arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = true; //guarantee that the wasp is visible
-    }
+    
 
     //Collision with Obstacles and Boundaries
     private void OnCollisionEnter2D(Collision2D collision)

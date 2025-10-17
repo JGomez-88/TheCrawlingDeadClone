@@ -7,7 +7,7 @@
             "actions": [
                 {
                     "name": "TapScreen",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "0925c68d-9abe-4e26-98f2-eeea5f48de81",
                     "expectedControlType": "Button",
                     "processors": "",
@@ -103,6 +103,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Fly",
+                    "type": "Value",
+                    "id": "4e65260e-fb5e-4560-982a-39958f3f4b53",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -389,6 +398,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Teleport",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "eab01885-d7f7-47e2-a014-ffbd79b826c4",
+                    "path": "<Touchscreen>/Press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Fly",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
