@@ -32,6 +32,7 @@ public class LabManager : MonoBehaviour
 
     private void Update()
     {
+        /*
         LoadKeybind();
         if (Input.GetKeyDown(savedKey) && GameManager.instance.enableWDLKeyToggle && !MiniGameHandler.instance.miniGameOpen && !inputHandler.IsFocusedOnInput())
         {
@@ -47,6 +48,7 @@ public class LabManager : MonoBehaviour
                 GameManager.instance.EnableWDLKeyToggle();
             }
         }
+        */
     }
 
     void LoadKeybind()
