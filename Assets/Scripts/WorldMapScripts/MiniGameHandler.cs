@@ -49,6 +49,7 @@ public class MiniGameHandler : MonoBehaviour
         // Then, launch the minigame
         currentMiniGame.SetActive(true);
         miniGameOpen = true;
+        Debug.Log("Opening Minigame: " + currentMiniGame);
     }
     public void EnableMainGameInteractables()
     {

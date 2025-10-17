@@ -11314,11 +11314,6 @@ PrefabInstance:
       addedObject: {fileID: 1775761578}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
---- !u!1 &555145669 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2657887251975877071, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-  m_PrefabInstance: {fileID: 555145668}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &559492520
 GameObject:
   m_ObjectHideFlags: 0
@@ -31695,6 +31690,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8192433d43e5f524781d1c5523ae3bfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &1828345328
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8118549227871616147, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_Name
+      value: ArachnidAdventureMinigame
+      objectReference: {fileID: 0}
+    - target: {fileID: 8118549227871616147, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8247302483143230203, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+--- !u!1 &1828345329 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8118549227871616147, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+  m_PrefabInstance: {fileID: 1828345328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1833689733
 GameObject:
   m_ObjectHideFlags: 0
@@ -36937,7 +36998,7 @@ PrefabInstance:
     - target: {fileID: 2622679706065591383, guid: a595f98512a97df4a9b112b37db75ca9, type: 3}
       propertyPath: minigames.Array.data[5]
       value: 
-      objectReference: {fileID: 555145669}
+      objectReference: {fileID: 1828345329}
     - target: {fileID: 2967876653038456202, guid: a595f98512a97df4a9b112b37db75ca9, type: 3}
       propertyPath: m_Name
       value: Minigame Handler
@@ -45385,8 +45446,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5198564754241287798}
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.99999994
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -58283,6 +58344,7 @@ SceneRoots:
   - {fileID: 1332894480}
   - {fileID: 124112148}
   - {fileID: 555145668}
+  - {fileID: 1828345328}
   - {fileID: 371239731}
   - {fileID: 1092597270}
   - {fileID: 1073080702}

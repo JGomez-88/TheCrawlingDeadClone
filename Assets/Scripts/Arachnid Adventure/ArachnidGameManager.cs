@@ -7,6 +7,7 @@ using System.Threading;
 using static UnityEngine.ParticleSystem;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using System;
 
 public class ArachnidGameManager : MonoBehaviour
 {
@@ -125,9 +126,11 @@ public class ArachnidGameManager : MonoBehaviour
         }
         else if (isGameActive && timeRemaining <= 0)
         {
-            timerText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1");
+            timerText.text = "0.0";
+            timeRemaining = 0f;
             GameOver();
         }
+        Debug.Log("Time Remaining: " + timeRemaining);
     }
 
     private void DifficultyHandler()
@@ -302,20 +305,22 @@ public class ArachnidGameManager : MonoBehaviour
 
     private void CalculateScore()
     {
-        float timeScore = 4000 * (30 - timeRemaining / 30);
-        int lifeScore = lives * 50;
-        int pickupScore = pickups * 100;
-        /*
+        float timeScore = 2000 * ((30 - timeRemaining) / 30);
+        if (timeRemaining == 0)
+            timeScore += 1000; //Extra points for completing the map
+        int lifeScore = lives * 200;
+        int pickupScore = pickups * 200;
+
+        //Double pickup points with trait
         if (player.traits["Tera1"])
         {
-            pickupScore = (pickupScore * 100) * 2;
+            pickupScore = pickupScore * 2;
         }
-        */
-        // CHECK IF MAP IS COMPLETED; YES == BONUS POINTS
 
         score = Mathf.RoundToInt(lifeScore + pickupScore + timeScore);
-        
-        int genomePointsEarned = score / 20;
+
+        //int genomePointsEarned = score / 20;
+        int genomePointsEarned = score;
         GameManager.instance.genomePoints += genomePointsEarned;
         finalScoreText.text = genomePointsEarned.ToString();
 
@@ -327,6 +332,7 @@ public class ArachnidGameManager : MonoBehaviour
     private void SetLives(int lives)
     {
         this.lives = lives;
+        livesText.text = lives.ToString();
     }
 }
 
