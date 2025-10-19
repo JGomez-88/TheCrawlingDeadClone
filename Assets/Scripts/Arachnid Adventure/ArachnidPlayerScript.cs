@@ -33,12 +33,12 @@ public class ArachnidPlayerScript : MonoBehaviour
     void OnEnable()
     {
         controls.Gameplay.Enable();
-        Debug.Log(controls.Gameplay);
+        //Debug.Log(controls.Gameplay);
 
         isRespawning = false;
         isInvulnerable = false;
         respawnTimer = 0f;
-        //arachnidGame.wasp.GetComponent<SpriteRenderer>().enabled = true; //guarantee that the wasp is visible
+        GetComponent<SpriteRenderer>().enabled = true; //guarantee that the wasp is visible
     }
 
     private void OnDisable()
@@ -99,7 +99,7 @@ public class ArachnidPlayerScript : MonoBehaviour
             if (player.velocity.y > velocityLimit)
                 player.velocity = new Vector2(player.velocity.x, velocityLimit);
 
-            Debug.Log("Flying in FixedUpdate: " + player.velocity);
+            //Debug.Log("Flying in FixedUpdate: " + player.velocity);
         }
     }
 

@@ -20,6 +20,8 @@ public class ArachnidGameManager : MonoBehaviour
     public int lives;
     public int pickups;
     public int score = 0;
+    public int pickupMultiplier = 200;
+    private int genomePointsEarned = 0;
 
     [Header("UI Elements")]
     public GameObject startMenu;
@@ -40,26 +42,15 @@ public class ArachnidGameManager : MonoBehaviour
 
     [SerializeField] private TMP_Text introText;
 
-
     [Header("Traits")]
-    [SerializeField]
-    private GameObject teratocytesTrait;
-    [SerializeField]
-    private Sprite teratocytesActive;
-    [SerializeField]
-    private Sprite teratocytesInactive;
-    [SerializeField]
-    private TMP_Text teratocytesText;
-
-    [SerializeField]
-    private GameObject extPupationTrait;
-    [SerializeField]
-    private Sprite extPupationActive;
-    [SerializeField]
-    private Sprite extPupationInactive;
-    [SerializeField]
-    private TMP_Text extPupationText;
-
+    [SerializeField] private GameObject venomTrait;
+    [SerializeField] private GameObject tempParalysisTrait;
+    [SerializeField] private Sprite venomActive;
+    [SerializeField] private Sprite venomInactive;
+    [SerializeField] private TMP_Text venomText;
+    [SerializeField] private Sprite tempParalysisActive;
+    [SerializeField] private Sprite tempParalysisInactive;
+    [SerializeField] private TMP_Text tempParalysisText;
 
     [Header("Player Data")]
     // Stores player traits
@@ -154,11 +145,7 @@ public class ArachnidGameManager : MonoBehaviour
                 SetLives(1);
                 break;
         }
-        if (player.traits["ExternalP"])
-        {
-            lives += 1;
-            Debug.Log("Trait: ExternalP: +1 life applied");
-        }
+        
     }
 
     public void StartButton()
@@ -174,6 +161,12 @@ public class ArachnidGameManager : MonoBehaviour
         scroller.startScrolling();
 
         DifficultyHandler();
+        
+        if (variant.traits["Venom1"])
+        {
+            pickupMultiplier = 400;
+            //Debug.Log("Trait: Venom: x2 for pickups");
+        }
 
     }
 
@@ -250,9 +243,7 @@ public class ArachnidGameManager : MonoBehaviour
         endMenu.SetActive(true);
         //scroller.stopScrolling();
 
-        finalLivesText.text = lives.ToString();
-        finalPickupsText.text = pickups.ToString();
-        finalTimeText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1") + " seconds";
+        
         CalculateScore();
 
         //reset lives, timer, and score
@@ -271,8 +262,8 @@ public class ArachnidGameManager : MonoBehaviour
 
     private void IntroTextHandler()
     {
-        SpriteRenderer teratocytes = teratocytesTrait.GetComponent<SpriteRenderer>();
-        SpriteRenderer externalSprite = extPupationTrait.GetComponent<SpriteRenderer>();
+        SpriteRenderer venomSprite = venomTrait.GetComponent<SpriteRenderer>();
+        SpriteRenderer tempParalysisSprite = tempParalysisTrait.GetComponent<SpriteRenderer>();
 
         string variantName = "Your wasp";
         if (variant != null)
@@ -282,46 +273,54 @@ public class ArachnidGameManager : MonoBehaviour
             $"in arachnid territory. Your job is to control the wasp to avoid webs and jumping " +
             $"spiders to escape, while also passing through larvae along the way to deposit eggs.";
 
-        if (player.traits["ExternalP"])
+        if (variant.traits["Venom1"])
         {
-            externalSprite.sprite = extPupationActive;
+            venomSprite.sprite = venomActive;
+            venomText.alpha = 1f;
         }
         else
         {
-            externalSprite.sprite = extPupationInactive;
+            venomSprite.sprite = venomInactive;
+            venomText.alpha = 0.5f;
         }
-
-        if (player.traits["Tera1"])
+        if (variant.traits["TempParalysis"])
         {
-            teratocytes.sprite = teratocytesActive;
+            tempParalysisSprite.sprite = tempParalysisActive;
+            tempParalysisText.alpha = 1f;
         }
         else
         {
-            teratocytes.sprite = teratocytesInactive;
+            tempParalysisSprite.sprite = tempParalysisInactive;
+            tempParalysisText.alpha = 0.5f;
         }
 
         introText.text = intro;
     }
 
-    private void CalculateScore()
+    public void CalculateScore()
     {
         float timeScore = 2000 * ((30 - timeRemaining) / 30);
         if (timeRemaining == 0)
             timeScore += 1000; //Extra points for completing the map
         int lifeScore = lives * 200;
-        int pickupScore = pickups * 200;
+        int pickupScore = pickups * pickupMultiplier;
 
         //Double pickup points with trait
-        if (player.traits["Tera1"])
-        {
-            pickupScore = pickupScore * 2;
-        }
+        //if (player.traits["Tera1"])
+        //{
+         //   pickupScore = pickupScore * 2;
+       // }
 
         score = Mathf.RoundToInt(lifeScore + pickupScore + timeScore);
+        Debug.Log(score);
 
         //int genomePointsEarned = score / 20;
-        int genomePointsEarned = score;
+        genomePointsEarned = score;
         GameManager.instance.genomePoints += genomePointsEarned;
+        
+        finalLivesText.text = lives.ToString();
+        finalPickupsText.text = pickups.ToString();
+        finalTimeText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1") + " seconds";
         finalScoreText.text = genomePointsEarned.ToString();
 
         FindObjectOfType<HighScoreManager>().NewScoreHandler("Arachnid Adventure", genomePointsEarned);
@@ -331,6 +330,9 @@ public class ArachnidGameManager : MonoBehaviour
 
     private void SetLives(int lives)
     {
+        if (variant.traits["TempParalysis"])
+            lives += 1;
+        
         this.lives = lives;
         livesText.text = lives.ToString();
     }
