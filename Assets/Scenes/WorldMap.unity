@@ -1071,11 +1071,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 58706057}
   m_CullTransparentMesh: 1
---- !u!224 &63521587 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1098876510219002901, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-  m_PrefabInstance: {fileID: 555145668}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &68725352
 GameObject:
   m_ObjectHideFlags: 0
@@ -1474,8 +1469,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -112.7, y: 4.57}
-  m_SizeDelta: {x: 19.9284, y: 40.4595}
+  m_AnchoredPosition: {x: -43.8, y: 0}
+  m_SizeDelta: {x: 16.26, y: 33.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &86345284
 MonoBehaviour:
@@ -1918,7 +1913,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Pest Control
+  m_text: Arachnid Adventure
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
@@ -1995,6 +1990,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 117928959}
   m_CullTransparentMesh: 1
+--- !u!224 &122457550 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2585058701657320312, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+  m_PrefabInstance: {fileID: 1828345328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &124112148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2888,7 +2888,7 @@ MonoBehaviour:
   - {fileID: 1636456816}
   - {fileID: 1736297270}
   - {fileID: 273632221}
-  - {fileID: 1775761577}
+  - {fileID: 1388181638}
   - {fileID: 1124781892}
   - {fileID: 1873124896}
 --- !u!4 &145836776
@@ -3968,7 +3968,7 @@ GameObject:
   - component: {fileID: 178880645}
   - component: {fileID: 178880644}
   m_Layer: 5
-  m_Name: PC as
+  m_Name: AA as
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7024,7 +7024,7 @@ GameObject:
   - component: {fileID: 342194185}
   - component: {fileID: 342194184}
   m_Layer: 5
-  m_Name: PC hs
+  m_Name: AA hs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8304,6 +8304,7 @@ MonoBehaviour:
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
 --- !u!1 &398839130
 GameObject:
   m_ObjectHideFlags: 0
@@ -11207,113 +11208,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1001 &555145668
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1940989431216245767, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_text
-      value: "Venom Trait: \nThe host insect is weakened!\n<color=green>The score
-        decay rate is slowed down!"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2071466950945623094, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_text
-      value: "Temporary Paralysis: \nThe host insect's efforts to \nescape are hampered!\n<color=green>
-        +3 Sequence Input Time"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2657887251975877071, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_Name
-      value: PestControl Minigame
-      objectReference: {fileID: 0}
-    - target: {fileID: 2657887251975877071, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2970646894148266325, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.801919
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.379643
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.08860897
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4656784982081146270, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5500750142268990775, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7240748396547246043, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_text
-      value: "\n\nParasitoid Wasps are called Idiobionts when they inject venoms
-        into their host upon egg-laying that temporarily paralyze their host and
-        stop all further growth of the host. \n\nThis differs from Koinobionts that
-        allow their hosts to continue growth and development while the developing
-        wasp larvae feeds on it. Idiobionts completely halt the growth of the host
-        to ensure the safety of the eggs its laying."
-      objectReference: {fileID: 0}
-    - target: {fileID: 7240748396547246043, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_fontSize
-      value: 31
-      objectReference: {fileID: 0}
-    - target: {fileID: 7240748396547246043, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 31
-      objectReference: {fileID: 0}
-    - target: {fileID: 7696353950131362722, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8857534103815531647, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 1098876510219002901, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1775761578}
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ee2f62569b3c177449a464c466e839cb, type: 3}
 --- !u!1 &559492520
 GameObject:
   m_ObjectHideFlags: 0
@@ -24636,6 +24530,81 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1388181638
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1388181641}
+  - component: {fileID: 1388181640}
+  - component: {fileID: 1388181639}
+  m_Layer: 3
+  m_Name: HighScorePopupAA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1388181639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388181638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 444e28eaccdfaed43b155f01e254a225, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1388181640
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388181638}
+  m_CullTransparentMesh: 1
+--- !u!224 &1388181641
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388181638}
+  m_LocalRotation: {x: -0, y: -0, z: -0.21595816, w: 0.97640264}
+  m_LocalPosition: {x: 0, y: 0, z: -164}
+  m_LocalScale: {x: 4.54, y: 6.38, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 122457550}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -24.943}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 573, y: 265}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1390416814
 GameObject:
   m_ObjectHideFlags: 0
@@ -25200,13 +25169,13 @@ MonoBehaviour:
   cc: {fileID: 834192013}
   vi: {fileID: 694970413}
   io: {fileID: 563490117}
-  pc: {fileID: 342194184}
+  aa: {fileID: 342194184}
   llAVG: {fileID: 442989774}
   efAVG: {fileID: 1230124816}
   ccAVG: {fileID: 263785453}
   viAVG: {fileID: 487121515}
   ioAVG: {fileID: 1363166414}
-  pcAVG: {fileID: 178880644}
+  aaAVG: {fileID: 178880644}
   fastestTime: {fileID: 1504834577}
   earliestDay: {fileID: 1397775488}
   timesWon: {fileID: 1289305339}
@@ -30210,9 +30179,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 10.903, y: 1.2403}
-  m_SizeDelta: {x: 206.28, y: 42.94}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -30, y: 0}
+  m_SizeDelta: {x: 75.67, y: 45.03}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1721761035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31007,81 +30976,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 3
   m_TargetDisplay: 0
---- !u!1 &1775761577
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1775761578}
-  - component: {fileID: 1775761580}
-  - component: {fileID: 1775761579}
-  m_Layer: 3
-  m_Name: HighScorePopupPC
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &1775761578
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775761577}
-  m_LocalRotation: {x: -0, y: -0, z: -0.21595816, w: 0.97640264}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.0722, y: 5.4374995, z: 0}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 63521587}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -24.943}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 584.99994, y: 258}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1775761579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775761577}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 444e28eaccdfaed43b155f01e254a225, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1775761580
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1775761577}
-  m_CullTransparentMesh: 1
 --- !u!1 &1785686912 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1199994337374284895, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
@@ -31698,6 +31592,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3380925316956991663, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5013580871549127465, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7111533888291367858, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -32.99997
+      objectReference: {fileID: 0}
     - target: {fileID: 8118549227871616147, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
       propertyPath: m_Name
       value: ArachnidAdventureMinigame
@@ -31748,7 +31654,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2585058701657320312, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1388181641}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 21792bba5b3dddd47b2d1b173d531022, type: 3}
 --- !u!1 &1828345329 stripped
@@ -31924,8 +31833,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -60.8, y: 4}
-  m_SizeDelta: {x: 142.24, y: 52.63}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 115.39, y: 41.651}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1834282078
 MonoBehaviour:
@@ -33608,10 +33517,10 @@ RectTransform:
   - {fileID: 1721761034}
   m_Father: {fileID: 837274747}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 464, y: -152}
-  m_SizeDelta: {x: 202.41998, y: 45.419983}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -689.4, y: -90}
+  m_SizeDelta: {x: 118, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1974302102
 MonoBehaviour:
@@ -33627,6 +33536,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   genomePointsText: {fileID: 0}
   lastHostCount: 0
+  phoneXOffset: -688
+  phoneYOffset: -100
+  tabletXOffset: -511
+  tabletYOffset: -160
 --- !u!1 &1976312071
 GameObject:
   m_ObjectHideFlags: 0
@@ -40063,7 +39976,6 @@ MonoBehaviour:
   flickerOn: 0
   keybindName: 
   defaultKey: 0
-  inputHandler: {fileID: 0}
 --- !u!224 &2649958629601539746
 RectTransform:
   m_ObjectHideFlags: 0
@@ -43924,7 +43836,6 @@ MonoBehaviour:
   highlight1x: {fileID: 1417230653}
   highlight2x: {fileID: 1141353045}
   highlight3x: {fileID: 997770186}
-  inputHandler: {fileID: 1269624675}
   settingsCanvas: {fileID: 727943289}
 --- !u!114 &4493251012368155336
 MonoBehaviour:
@@ -45446,8 +45357,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5198564754241287798}
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
-  m_Value: 1
-  m_Size: 0.99999994
+  m_Value: 0
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -46223,7 +46134,6 @@ MonoBehaviour:
   highlight1x: {fileID: 1417230653}
   highlight2x: {fileID: 1141353045}
   highlight3x: {fileID: 997770186}
-  inputHandler: {fileID: 1269624675}
   settingsCanvas: {fileID: 727943289}
 --- !u!1 &5585553555576619070
 GameObject:
@@ -57114,7 +57024,6 @@ MonoBehaviour:
   highlight1x: {fileID: 1417230653}
   highlight2x: {fileID: 1141353045}
   highlight3x: {fileID: 997770186}
-  inputHandler: {fileID: 1269624675}
   settingsCanvas: {fileID: 727943289}
 --- !u!58 &8884822516685698856
 CircleCollider2D:
@@ -58343,7 +58252,6 @@ SceneRoots:
   - {fileID: 234803297}
   - {fileID: 1332894480}
   - {fileID: 124112148}
-  - {fileID: 555145668}
   - {fileID: 1828345328}
   - {fileID: 371239731}
   - {fileID: 1092597270}

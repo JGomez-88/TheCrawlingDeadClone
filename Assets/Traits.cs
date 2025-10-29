@@ -6,10 +6,8 @@ public class Traits : MonoBehaviour
 {
     RectTransform rectTransform;
     
-    public float uniformScale;
-    
-    public float aspect;
-    
+    private float uniformScale;
+
     void Start()
     {
     	rectTransform = GetComponent<RectTransform>();
@@ -39,7 +37,7 @@ public class Traits : MonoBehaviour
         
         Vector3 newPosition = rectTransform.anchoredPosition;
         
-        aspect = Camera.main.aspect;
+        float aspect = Camera.main.aspect;
         
         if (aspect > 1.66f)
         {

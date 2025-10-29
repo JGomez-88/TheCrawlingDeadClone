@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class HighScoreManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] highScorePopups = new GameObject[6];
-    // Minigame keys**: "LarvaeLunge", "EctoparasiticFrenzy", "CrackChitin", "VirusInvaders", "InsideOut", "PestControl"
+    // Minigame keys**: "LarvaeLunge", "EctoparasiticFrenzy", "CrackChitin", "VirusInvaders", "InsideOut", "ArachnidAdventure"
 
     // Main function called after each minigame to update score stats
     public void NewScoreHandler(string minigameName, int newScore)
