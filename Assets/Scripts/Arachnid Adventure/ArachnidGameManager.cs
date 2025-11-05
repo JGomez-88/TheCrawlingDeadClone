@@ -323,7 +323,7 @@ public class ArachnidGameManager : MonoBehaviour
         finalTimeText.text = (Mathf.Round(timeRemaining * 10f) / 10f).ToString("F1") + " seconds";
         finalScoreText.text = genomePointsEarned.ToString();
 
-        FindObjectOfType<HighScoreManager>().NewScoreHandler("Arachnid Adventure", genomePointsEarned);
+        FindObjectOfType<HighScoreManager>().NewScoreHandler("ArachnidAdventure", genomePointsEarned);
         if (genomePointsEarned >= 6000)
             AchievementManager.Instance.UnlockAchievementByName("High Speed");
     }

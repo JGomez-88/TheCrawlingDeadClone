@@ -12,14 +12,14 @@ public class HighScoreDisplay : MonoBehaviour
     [SerializeField] private TextMeshProUGUI cc;
     [SerializeField] private TextMeshProUGUI vi;
     [SerializeField] private TextMeshProUGUI io;
-    [SerializeField] private TextMeshProUGUI pc;
+    [SerializeField] private TextMeshProUGUI aa;
 
     [SerializeField] private TextMeshProUGUI llAVG;
     [SerializeField] private TextMeshProUGUI efAVG;
     [SerializeField] private TextMeshProUGUI ccAVG;
     [SerializeField] private TextMeshProUGUI viAVG;
     [SerializeField] private TextMeshProUGUI ioAVG;
-    [SerializeField] private TextMeshProUGUI pcAVG;
+    [SerializeField] private TextMeshProUGUI aaAVG;
     [SerializeField] private TextMeshProUGUI fastestTime;
     [SerializeField] private TextMeshProUGUI earliestDay;
     [SerializeField] private TextMeshProUGUI timesWon;
@@ -67,14 +67,14 @@ public class HighScoreDisplay : MonoBehaviour
         cc.text = highScoreManager.GetHighScore("CrackChitin", diff).ToString();
         vi.text = highScoreManager.GetHighScore("VirusInvaders", diff).ToString();
         io.text = highScoreManager.GetHighScore("InsideOut", diff).ToString();
-        pc.text = highScoreManager.GetHighScore("PestControl", diff).ToString();
+        aa.text = highScoreManager.GetHighScore("ArachnidAdventure", diff).ToString();
 
         llAVG.text = highScoreManager.GetAvgScore("LarvaeLunge", diff).ToString();
         efAVG.text = highScoreManager.GetAvgScore("EctoparasiticFrenzy", diff).ToString();
         ccAVG.text = highScoreManager.GetAvgScore("CrackChitin", diff).ToString();
         viAVG.text = highScoreManager.GetAvgScore("VirusInvaders", diff).ToString();
         ioAVG.text = highScoreManager.GetAvgScore("InsideOut", diff).ToString();
-        pcAVG.text = highScoreManager.GetAvgScore("PestControl", diff).ToString();
+        aaAVG.text = highScoreManager.GetAvgScore("ArachnidAdventure", diff).ToString();
 
         fastestTime.text = highScoreManager.GetFastestTime(diff);
         earliestDay.text = highScoreManager.GetEarliestDay(diff);
@@ -89,14 +89,14 @@ public class HighScoreDisplay : MonoBehaviour
         cc.text = highScoreManager.GetOverallHighScore("CrackChitin").ToString();
         vi.text = highScoreManager.GetOverallHighScore("VirusInvaders").ToString();
         io.text = highScoreManager.GetOverallHighScore("InsideOut").ToString();
-        pc.text = highScoreManager.GetOverallHighScore("PestControl").ToString();
+        aa.text = highScoreManager.GetOverallHighScore("ArachnidAdventure").ToString();
 
         llAVG.text = highScoreManager.GetOverallAvgScore("LarvaeLunge").ToString();
         efAVG.text = highScoreManager.GetOverallAvgScore("EctoparasiticFrenzy").ToString();
         ccAVG.text = highScoreManager.GetOverallAvgScore("CrackChitin").ToString();
         viAVG.text = highScoreManager.GetOverallAvgScore("VirusInvaders").ToString();
         ioAVG.text = highScoreManager.GetOverallAvgScore("InsideOut").ToString();
-        pcAVG.text = highScoreManager.GetOverallAvgScore("PestControl").ToString();
+        aaAVG.text = highScoreManager.GetOverallAvgScore("ArachnidAdventure").ToString();
 
         fastestTime.text = highScoreManager.GetOverallFastestTime();
         earliestDay.text = highScoreManager.GetOverallEarliestDay();

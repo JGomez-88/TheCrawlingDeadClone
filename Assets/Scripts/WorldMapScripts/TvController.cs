@@ -24,7 +24,8 @@ public class TvController : MonoBehaviour
     	FitSprite();
         
         turnOn = true;
-
+        
+        GameManager.instance.menuOverlay = true;
     }
     
     private void FitSprite()
@@ -81,6 +82,7 @@ public class TvController : MonoBehaviour
     {
         this.gameObject.SetActive(false);
         MiniGameHandler.instance.miniGameOpen = false;
+        GameManager.instance.menuOverlay = false;
     }
 
 }
