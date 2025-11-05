@@ -4753,8 +4753,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Your job is to protect the egg with your invaders. \n\nYou can accomplish
     this by using your encircled invaders as a shield and an invader in the center
-    to fight back!\n\nLeft Mouse Button: Single Shot (1 ammo cost)\nRight Mouse Button:
-    Multi Shot (5 ammo cost)\nSpace Button: Swap Invaders\n\n\n"
+    to fight back!\n\nShoot: Fires a single shot (1 ammo cost)\nScatter: Fires a
+    scater shot (5 ammo cost)\nReload: Swap Invaders\n\n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6709,7 +6709,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7273872612939708166}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 690cfffddffa5534e8efba69d1dbaef5, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 7d7ecbd3e7a4b3d41aeb23400afe8616, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}

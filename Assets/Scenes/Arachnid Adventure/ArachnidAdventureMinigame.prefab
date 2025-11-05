@@ -6179,7 +6179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 7fbcdaacece174cfc9632fdc0eacacd3, type: 3}
+  m_Texture: {fileID: 8400000, guid: d42ca4e662c96d849aaefd8a7f2af14e, type: 2}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -14749,7 +14749,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7332365393987383302}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 917eda81764f8564da671368bc3db7d5, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: cfe62a91e8745494cb985bb067d808fc, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
