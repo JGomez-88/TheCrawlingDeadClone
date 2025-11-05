@@ -45357,8 +45357,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5198564754241287798}
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.99999994
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -51271,7 +51271,7 @@ PrefabInstance:
       objectReference: {fileID: 1156924375}
     - target: {fileID: 2156510982911882451, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2210850055719429439, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: m_Layer
@@ -52541,6 +52541,22 @@ PrefabInstance:
     - target: {fileID: 4875896896354785545, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -28.924011
+      objectReference: {fileID: 0}
+    - target: {fileID: 4878917262404994106, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4878917262404994106, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
+      propertyPath: popupScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4878917262404994106, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
+      propertyPath: popupOffset
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4878917262404994106, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
+      propertyPath: popupBoxName
+      value: popup box
       objectReference: {fileID: 0}
     - target: {fileID: 4920105262548762455, guid: aa6062a6d21f503468cebaccc21f3991, type: 3}
       propertyPath: m_LocalPosition.x
