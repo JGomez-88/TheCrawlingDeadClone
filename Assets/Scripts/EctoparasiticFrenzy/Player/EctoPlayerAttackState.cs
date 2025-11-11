@@ -22,7 +22,7 @@ public class EctoPlayerAttackState : EctoPlayerState
     {
         base.Update();
         player.MovementHandler();
-        player.CollisionHandler();
+        //player.CollisionHandler();
 
 
     }

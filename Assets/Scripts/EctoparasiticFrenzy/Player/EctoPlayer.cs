@@ -102,7 +102,7 @@ public class EctoPlayer : MonoBehaviour
             }
         }
 
-        if (host != null && Input.GetKeyDown(KeyCode.Mouse0) && canInfect)
+        if (host != null && canInfect)
         {
             Debug.Log("Hit!");
             stateMachine.ChangeState(attackState);
@@ -156,50 +156,4 @@ public class EctoPlayer : MonoBehaviour
         anim.SetBool("Attack", false);
         stateMachine.ChangeState(normalState); 
     }
-    // attack ui button for mobile
-    public void OnAttackButtonPressed()
-    {
-        if (!canInfect) return;
-
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(playerOvipositor.transform.position, infectionRadius);
-        EctoHost host = null;
-        foreach (var col in colliders)
-        {
-            var potentialHost = col.GetComponent<EctoHost>();
-            if (potentialHost != null)
-            {
-                host = potentialHost;
-                break;
-            }
-        }
-
-        if (host != null)
-        {
-            Debug.Log("Hit!");
-            stateMachine.ChangeState(attackState);
-
-            if (host.tag == "Caterpillar")
-            {
-                if (traits["Idio"]) EctoGameManager.instance.score += 3;
-                else EctoGameManager.instance.score += 2;
-            }
-            if (host.tag == "Aphid")
-            {
-                if (traits["Idio"]) EctoGameManager.instance.score += 5;
-                else EctoGameManager.instance.score += 4;
-            }
-            if (host.tag == "Beetle")
-            {
-                if (traits["Idio"]) EctoGameManager.instance.score += 4;
-                else EctoGameManager.instance.score += 3;
-            }
-
-            StartCoroutine(AttackCoolDown());
-            host.Infected();
-            audioSource.clip = infectSFX;
-
-            audioSource.Play();
-        }
-    }
-
 }

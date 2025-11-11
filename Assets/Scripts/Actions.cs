@@ -149,7 +149,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""ShootMulti"",
                     ""type"": ""Button"",
                     ""id"": ""1d11fe8a-b304-47b0-a401-313de843c583"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -508,7 +508,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""TouchPress"",
                     ""type"": ""Button"",
                     ""id"": ""452a45e5-4ea1-4a58-8b0f-a4b15b832196"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false

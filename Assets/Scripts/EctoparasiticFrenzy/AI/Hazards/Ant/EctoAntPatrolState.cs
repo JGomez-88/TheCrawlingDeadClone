@@ -24,9 +24,14 @@ public class EctoAntPatrolState : EctoHazardState
     {
         base.Update();
         ant.SetVelocity(ant.patrolMoveSpeed, rb.velocity.y);
-        if (player.stateMachine.currentState != player.stunnedState && Vector2.Distance(ant.transform.position, ovipositor.transform.position) < 5)
+        
+        if (player.stateMachine.currentState != player.stunnedState 
+            && Vector2.Distance(ant.transform.position, ovipositor.transform.position) < 5)
         {
-            stateMachine.ChangeState(ant.attackState);
+            if (ant.facingRight == true && ant.transform.position.x < ovipositor.transform.position.x)
+                stateMachine.ChangeState(ant.attackState);
+            else if (ant.facingRight == false && ant.transform.position.x > ovipositor.transform.position.x)
+                stateMachine.ChangeState(ant.attackState);
         }
     }
 }
