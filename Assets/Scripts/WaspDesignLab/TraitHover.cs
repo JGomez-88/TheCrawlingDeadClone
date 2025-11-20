@@ -15,6 +15,7 @@ public class TraitHover : MonoBehaviour
     private Trait parentTrait;
     public LabEfficiencyBar bars;
 
+
     private PlayerControls controls;
     private Coroutine tooltipHoldCoroutine;
     
@@ -89,6 +90,11 @@ public class TraitHover : MonoBehaviour
     // Touch press handler
     private void Pressed()
     {
+        if (IntroAndTutorialWDLIntro.active == true)
+        {
+            return;
+        }
+
     	if (!IsTouchOverThisUI()) 
     	{
     	    HideTooltip();
