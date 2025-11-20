@@ -8,7 +8,7 @@ public class ScrollViewAnimator : MonoBehaviour
 {
     public RectTransform scrollView;
     public float hiddenOffsetY = 100f;
-    public float expandedOffsetY = 92f;
+    public float expandedOffsetY = 100f;
     public float animationTime = 0.5f;
     public Image buttonImage;
     private bool isExpanded = false;
@@ -23,8 +23,8 @@ public class ScrollViewAnimator : MonoBehaviour
         scrollView = GetComponent<RectTransform>();
 
         CalculateYValues();
-        
-        scrollView.anchoredPosition = new Vector2(scrollView.anchoredPosition.x, hiddenY);
+
+        scrollView.offsetMax = new Vector2(scrollView.offsetMax.x, hiddenY);
     }
 
     void CalculateYValues()
@@ -42,15 +42,38 @@ public class ScrollViewAnimator : MonoBehaviour
         
         if (isExpanded)
         {
+            LeanTween.value(scrollView.gameObject, expandedY, hiddenY, animationTime)
+                .setEaseOutCubic()
+                .setOnUpdate((float val) =>
+                {
+                    scrollView.offsetMax = new Vector2(scrollView.offsetMax.x, val);
+                })
+                .setOnComplete(() => {
+                    buttonImage.rectTransform.localScale = new Vector3(1, -buttonImage.rectTransform.localScale.y, 1);
+                });
+            
+            /*
             LeanTween.moveY(scrollView, hiddenY, animationTime).setEaseOutCubic().setOnComplete(() => {
                 buttonImage.rectTransform.localScale = new Vector3(1, -buttonImage.rectTransform.localScale.y, 1);
             });
+            */
         }
         else
         {
+            LeanTween.value(scrollView.gameObject, hiddenY, expandedY, animationTime)
+                .setEaseOutCubic()
+                .setOnUpdate((float val) =>
+                {
+                    scrollView.offsetMax = new Vector2(scrollView.offsetMax.x, val);
+                })
+                .setOnComplete(() => {
+                    buttonImage.rectTransform.localScale = new Vector3(1, -buttonImage.rectTransform.localScale.y, 1);
+                });
+            /*
             LeanTween.moveY(scrollView, expandedY, animationTime).setEaseOutCubic().setOnComplete(() => {
                 buttonImage.rectTransform.localScale = new Vector3(1, -buttonImage.rectTransform.localScale.y, 1);
             });
+            */
         }
 
         isExpanded = !isExpanded;
