@@ -324,7 +324,7 @@ public class ArachnidGameManager : MonoBehaviour
         finalScoreText.text = genomePointsEarned.ToString();
 
         FindObjectOfType<HighScoreManager>().NewScoreHandler("ArachnidAdventure", genomePointsEarned);
-        if (genomePointsEarned >= 6000)
+        if (genomePointsEarned >= 5500)
             AchievementManager.Instance.UnlockAchievementByName("High Speed");
     }
 

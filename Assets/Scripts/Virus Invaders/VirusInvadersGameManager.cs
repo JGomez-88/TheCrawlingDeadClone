@@ -211,7 +211,7 @@ public class VirusInvadersGameManager : MonoBehaviour
 
         // High Score
         FindObjectOfType<HighScoreManager>().NewScoreHandler("VirusInvaders", (int)reward);
-        if (reward >= 6000)
+        if (reward >= 5500)
             AchievementManager.Instance.UnlockAchievementByName("Impeccable Invasion");
     }
 
