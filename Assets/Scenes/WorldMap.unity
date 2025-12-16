@@ -16785,8 +16785,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.8, y: -15.8}
-  m_SizeDelta: {x: 17.241, y: 3.868}
+  m_AnchoredPosition: {x: -2.571, y: -15.3}
+  m_SizeDelta: {x: 20, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &956235305
 MonoBehaviour:
@@ -16902,7 +16902,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 1e152df996d559a489de85b405cbbbb9, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -22126,8 +22126,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 19.7, y: -15.8}
-  m_SizeDelta: {x: 17.241, y: 3.868}
+  m_AnchoredPosition: {x: 20.6, y: -15.3}
+  m_SizeDelta: {x: 20, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1249365228
 MonoBehaviour:
@@ -22231,7 +22231,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 1e152df996d559a489de85b405cbbbb9, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -26618,15 +26618,15 @@ RectTransform:
   m_GameObject: {fileID: 1533567991}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.97879, y: 0.97879, z: 0.97879}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1540182272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.072, y: -1}
-  m_SizeDelta: {x: 106.268, y: 50}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -0.15000153}
+  m_SizeDelta: {x: 0, y: 0.29999962}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1533567993
 MonoBehaviour:
@@ -26648,15 +26648,15 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Stormveil National Park is in crisis!\n\nAn illegal shipment of exotic
-    plants has unleashed a wave of invasive insects that are decimating our native
-    flora.\n\nConventional control methods have failed, so we now must rely on you,
-    our lead genetic entomologist, to create and deploy genetically engineered parasitoid
-    wasps designed to eliminate these invasive species.\n\nTime is not on our side.
-    By the end of the first month of winter, temperatures will drop too low for the
-    wasps to stay active. If any invasive insects survive past that point, they\u2019ll
-    be safe until spring - when they\u2019ll return in even greater numbers. This
-    is our only chance. Good luck."
+  m_text: "<align=center><size=110%>Stormveil National Park is in crisis!</size></align>\nAn
+    illegal shipment of exotic plants has unleashed a wave of invasive insects that
+    are decimating our native flora.\nConventional control methods have failed, so
+    we now must rely on you, our lead genetic entomologist, to create and deploy
+    genetically-engineered parasitoid wasps designed to eliminate these invasive
+    species.\nTime is not on our side. By the end of the first month of winter, temperatures
+    will drop too low for the wasps to stay active. If any invasive insects survive
+    past that point, they\u2019ll be safe until spring, when they\u2019ll return
+    in even greater numbers. This is our only chance. Good luck."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -26683,21 +26683,21 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1.7
-  m_fontSizeBase: 1.7
+  m_fontSize: 1.9
+  m_fontSizeBase: 1.91
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 0
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_characterSpacing: 1
+  m_wordSpacing: 1
+  m_lineSpacing: 5
   m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
+  m_paragraphSpacing: 65
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 1
   m_wordWrappingRatios: 0.4
@@ -26719,7 +26719,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 27.401344, y: 9.985315, z: 22.34031, w: 9.840941}
+  m_margin: {x: 1.75, y: 1.75, z: 1.75, w: 3.5}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -26853,7 +26853,7 @@ RectTransform:
   m_GameObject: {fileID: 1540182271}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 18.527996, y: 18.527996, z: 18.527996}
+  m_LocalScale: {x: 18.4, y: 18.4, z: 18.4}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1533567992}
@@ -26863,8 +26863,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 13, y: 5.770499}
-  m_SizeDelta: {x: 59.81, y: 32.079}
+  m_AnchoredPosition: {x: 72, y: -29}
+  m_SizeDelta: {x: 68, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1540182273
 MonoBehaviour:
@@ -26879,7 +26879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.98039216}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.9882353}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -45531,7 +45531,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5198564754241287798}
   m_HandleRect: {fileID: 1026140764832922626}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
