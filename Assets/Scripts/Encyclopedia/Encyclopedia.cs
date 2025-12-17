@@ -7,6 +7,7 @@ public class Encyclopedia : MonoBehaviour
 {
     public GameObject BookPages;
     public GameObject Encyclopeida;
+    public int maxPage = 14;
     public int currentPage = 0;
 
     public TMP_Text pageL;
@@ -31,7 +32,7 @@ public class Encyclopedia : MonoBehaviour
 
         currentPage += 2;
 
-        if (currentPage >= 12)
+        if (currentPage >= maxPage)
         {
             currentPage = 0;
         }
@@ -58,7 +59,7 @@ public class Encyclopedia : MonoBehaviour
 
         if (currentPage < 0)
         {
-            currentPage = 10;
+            currentPage = (maxPage - 2);
         }
 
         pageL.text = "Page: " + (currentPage + 1);
