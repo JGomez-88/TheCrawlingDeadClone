@@ -21,7 +21,7 @@ public class InsideOutPlayer : MonoBehaviour
         movement = GetComponent<Movement>();
         controls = new PlayerControls();
     }
-
+/*
     public void OnEnable()
     {
         controls.Enable();
@@ -44,7 +44,7 @@ public class InsideOutPlayer : MonoBehaviour
             movement.SetDirection(moveInput);
         }
     }
-
+*/
     public void ResetState()
     {
         this.movement.ResetState();

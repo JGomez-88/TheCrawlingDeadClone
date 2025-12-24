@@ -36,13 +36,13 @@ public class VirusInvadersSpawnManager : MonoBehaviour
         switch (difficulty)
         {
             case GameDifficulty.Easy:
-                spawnCoolDownDuration = 1.5f;
+                spawnCoolDownDuration = 2.25f;
                 break;
             case GameDifficulty.Normal:
-                spawnCoolDownDuration = 1.2f;
+                spawnCoolDownDuration = 2f;
                 break;
             case GameDifficulty.Hard:
-                spawnCoolDownDuration = 1.05f;
+                spawnCoolDownDuration = 1.5f;
                 break;
         }
     }
@@ -79,15 +79,15 @@ public class VirusInvadersSpawnManager : MonoBehaviour
         {
             Debug.Log("Start Spawn!");
             if (VirusInvadersGameManager.instance.traits["InternalP"] && VirusInvadersGameManager.instance.roundTimer < 33)
-                amountOfEnemiesToSpawn = Random.Range(1, 3);
+                amountOfEnemiesToSpawn = Random.Range(1, 2);
             else if (VirusInvadersGameManager.instance.roundTimer < 28)
                 amountOfEnemiesToSpawn = Random.Range(1, 3);
             else if (VirusInvadersGameManager.instance.roundTimer < 25)
                 amountOfEnemiesToSpawn = Random.Range(2, 4);
             else if (VirusInvadersGameManager.instance.roundTimer < 15)
-                amountOfEnemiesToSpawn = Random.Range(3, 5);
+                amountOfEnemiesToSpawn = Random.Range(2, 5);
             else if (VirusInvadersGameManager.instance.roundTimer < 7)
-                amountOfEnemiesToSpawn = Random.Range(3, 6);
+                amountOfEnemiesToSpawn = Random.Range(3, 5);
 
             for (int i = 0; i < amountOfEnemiesToSpawn; i++)
             {

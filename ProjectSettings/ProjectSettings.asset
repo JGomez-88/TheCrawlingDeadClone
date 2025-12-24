@@ -165,6 +165,7 @@ PlayerSettings:
   applicationIdentifier:
     Android: com.UCF.TheCrawlingDead
     Standalone: com.DefaultCompany.2DProject
+    iPhone: com.UCF.The-Crawling-Dead
   buildNumber:
     Standalone: 0
     VisionOS: 0
