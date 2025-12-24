@@ -30,6 +30,11 @@ public class GameEndManager : MonoBehaviour
         }
     }
 
+    public void DeleteSave()
+    {
+        SerializationManager.DeleteSave(Application.persistentDataPath + "/saves/cSave.save");
+    }
+
     private void Update()
     {
         // If win or lose, switch to game end screen
@@ -59,18 +64,21 @@ public class GameEndManager : MonoBehaviour
                 GameObject.Find("HighScoreManager").GetComponent<HighScoreManager>().TrySetEarliestDay(GameManager.instance.currentMonth, GameManager.instance.currentDay, "Normal");
                 GameObject.Find("HighScoreManager").GetComponent<HighScoreManager>().IncrementTimesWon("Normal");
             }
+            DeleteSave();
             LoadGameOverSceneAnimationObj.SetActive(true);
             hasRun = true; // Prevents it from running many times
         }
         // Lose by winter arriving
         else if (GameManager.instance.currentMonth >= 11)
         {
+            DeleteSave();
             LoadGameOverSceneAnimationObj.SetActive(true);
             FindObjectOfType<EventsManager>().ColdEffect(true);
         }
         // Lose by running out of Genome Points
         else if (!baseTraits.Any(x => x.status == TraitStatus.Purchased) && GameManager.instance.genomePoints < genomePointsMin && scrollViewContent.transform.childCount <= 0 && GameManager.instance.currentMonth > 1)
         {
+            DeleteSave();
             GameManager.instance.noVariantsLeft = true;
             AchievementManager.Instance.UnlockAchievementByName("You're Fired"); // Achievement
             LoadGameOverSceneAnimationObj.SetActive(true);
